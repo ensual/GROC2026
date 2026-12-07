@@ -6,14 +6,14 @@ This repository archives telemetry analysis, race strategy, and track-forensics 
 
 ## View in Browser
 
-Open the [GROC2026 analysis home page](https://ensual.github.io/GROC2026/) to browse the interactive dashboards. You can also open a dashboard directly:
+Open the [GROC2026 analysis home page](https://github.hshin.kr/GROC2026/) to browse the interactive dashboards. You can also open a dashboard directly:
 
-- [Race-Day Analysis Dashboard](https://ensual.github.io/GROC2026/2026-12-05_0058/GROC2026_Dashboard.html)
-- [Dual-Racer Dashboard](https://ensual.github.io/GROC2026/2026-12-05_1426/GROC2026_Dual_Racer_Dashboard.html)
-- [Wet and Wind Dashboard](https://ensual.github.io/GROC2026/2026-12-05_2000/GROC2026_Wet_Wind_Dashboard.html)
-- [December Almanac Dashboard](https://ensual.github.io/GROC2026/2026-12-05_2026/GROC2026_December_Almanac_Dashboard.html)
-- [Track Line and Bump Dashboard](https://ensual.github.io/GROC2026/2026-12-05_2046/GROC2026_Track_Line_and_Bump_Dashboard.html)
-- [Satellite Track-Line Atlas](https://ensual.github.io/GROC2026/2026-12-05_2154/GROC2026_Satellite_Track_Line_Atlas.html)
+- [Race-Day Analysis Dashboard](https://github.hshin.kr/GROC2026/2026-12-05_0058/GROC2026_Dashboard.html)
+- [Dual-Racer Dashboard](https://github.hshin.kr/GROC2026/2026-12-05_1426/GROC2026_Dual_Racer_Dashboard.html)
+- [Wet and Wind Dashboard](https://github.hshin.kr/GROC2026/2026-12-05_2000/GROC2026_Wet_Wind_Dashboard.html)
+- [December Almanac Dashboard](https://github.hshin.kr/GROC2026/2026-12-05_2026/GROC2026_December_Almanac_Dashboard.html)
+- [Track Line and Bump Dashboard](https://github.hshin.kr/GROC2026/2026-12-05_2046/GROC2026_Track_Line_and_Bump_Dashboard.html)
+- [Satellite Track-Line Atlas](https://github.hshin.kr/GROC2026/2026-12-05_2154/GROC2026_Satellite_Track_Line_Atlas.html)
 
 GitHub Pages may take a few minutes to publish after an update.
 
