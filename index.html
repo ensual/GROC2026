@@ -116,6 +116,17 @@
 
     .result strong { display: block; font-size: 16px; }
 
+    .event-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--wet);
+      font-size: 13px;
+      font-weight: 600;
+      text-underline-offset: 3px;
+    }
+
+    .event-link:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
     .stats {
       display: flex;
       gap: 36px;
@@ -251,7 +262,10 @@
           <h1 id="page-title">GROC 2026<br>분석 아카이브</h1>
           <p>결선 준비 과정에서 수집한 주행 기록과 영상을 분석해 레이스 전략, 노면 상태, 코스 라인을 정리했습니다.</p>
         </div>
-        <div class="result"><strong>개인전 우승</strong>애월레이서<br>2026년 12월 6일</div>
+        <div class="result">
+          <strong>개인전 우승</strong>애월레이서<br>2026년 12월 6일
+          <a class="event-link" href="https://981park.com/halloffame" target="_blank" rel="noopener noreferrer">대회 현장 홈페이지</a>
+        </div>
       </section>
 
       <div class="stats" aria-label="아카이브 요약">
