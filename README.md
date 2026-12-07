@@ -1,8 +1,10 @@
 # GROC2026 Championship Final Analysis
 
-GROC 2026 Championship Final을 위해 축적한 주행 데이터 분석, 레이스 전략, 코스 포렌식 결과를 모은 공개 아카이브입니다. 이 분석 자료는 2026년 12월 6일 열린 결선 개인전에서 애월레이서가 우승하는 데 도움을 주었습니다.
-
 This repository archives telemetry analysis, race strategy, and track-forensics deliverables prepared for the GROC 2026 Championship Final. The analysis supported Aewol Racer's singles victory on December 6, 2026.
+
+English is the primary language of this README. Korean translations follow the English copy where included.
+
+GROC 2026 Championship Final을 위해 축적한 주행 데이터 분석, 레이스 전략, 코스 포렌식 결과를 모은 공개 아카이브입니다. 이 분석 자료는 2026년 12월 6일 열린 결선 개인전에서 애월레이서가 우승하는 데 도움을 주었습니다.
 
 ## About the GROC 2026 Championship Final
 
