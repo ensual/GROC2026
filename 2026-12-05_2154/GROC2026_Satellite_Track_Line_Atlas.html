@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GROC 2026 위성 벽면 역설계 및 코스 레코드 라인 아틀라스</title>
+<style>
+  :root {
+    --bg: #0f141c;
+    --surface: #171e29;
+    --surface-2: #1f2937;
+    --border: #2d3748;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --l-cyan: #00d2ff;
+    --r-coral: #ff5e47;
+    --bump: #f59e0b;
+    --safe: #10b981;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    line-height: 1.55;
+  }
+  header {
+    padding: 28px 32px 20px;
+    border-bottom: 1px solid var(--border);
+    background: #131923;
+  }
+  header h1 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    padding: 18px 32px;
+    background: #111722;
+    border-bottom: 1px solid var(--border);
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .kpi .label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .kpi .val {
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi .sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .cyan { color: var(--l-cyan); }
+  .coral { color: var(--r-coral); }
+  .amber { color: var(--bump); }
+  .green { color: var(--safe); }
+
+  nav.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px 32px 0;
+    border-bottom: 1px solid var(--border);
+    background: #131923;
+  }
+  nav.tabs button {
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 10px 14px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  nav.tabs button:hover { color: var(--text); }
+  nav.tabs button.active {
+    color: var(--text);
+    border-bottom-color: var(--l-cyan);
+  }
+  main {
+    padding: 24px 32px 48px;
+    max-width: 1480px;
+    margin: 0 auto;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .map-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+  .map-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .map-card h3 {
+    margin: 0;
+    padding: 12px 16px;
+    font-size: 15px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .map-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    cursor: zoom-in;
+  }
+  .map-card .cap {
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 18px 0 12px;
+  }
+  .toolbar input, .toolbar select {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  th, td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    white-space: nowrap;
+  }
+  th {
+    background: var(--surface-2);
+    color: #cbd5e1;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+  }
+  td.wrap { white-space: normal; min-width: 240px; color: #cbd5e1; }
+  tr:hover { background: rgba(255, 255, 255, 0.03); }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .pill-l { background: rgba(0, 210, 255, 0.16); color: var(--l-cyan); }
+  .pill-r { background: rgba(255, 94, 71, 0.16); color: var(--r-coral); }
+  .pill-warn { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 9, 15, 0.94);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 96vw;
+    max-height: 92vh;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  .lightbox .close-btn {
+    position: fixed;
+    top: 16px;
+    right: 24px;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>GROC 2026 위성 벽면 역설계 및 코스 레코드 라인 아틀라스</h1>
+  <p>기준: src/981park_track.png (3066 x 1702) 실측 벽면 역설계, 2026년 12월 6일 결선(요크핸들, 젖은 노면, 약품) 대비 안전 마진 반영</p>
+</header>
+
+<section class="kpi-strip">
+  <div class="kpi">
+    <div class="label">L 트랙 벽면 / 라인 아스팔트 적중</div>
+    <div class="val cyan">100.00% / 100.00%</div>
+    <div class="sub">잔디 이탈 0.0%, 실측 연장 712.6 m</div>
+  </div>
+  <div class="kpi">
+    <div class="label">R 트랙 벽면 / 라인 아스팔트 적중</div>
+    <div class="val coral">99.64% / 100.00%</div>
+    <div class="sub">잔디 이탈 0.0%, 실측 연장 702.6 m</div>
+  </div>
+  <div class="kpi">
+    <div class="label">역설계 야외 중앙 노면폭</div>
+    <div class="val green">L 3.17 m / R 3.26 m</div>
+    <div class="sub">L 0.1200 m/px, R 0.1205 m/px</div>
+  </div>
+  <div class="kpi">
+    <div class="label">R-C5 벽면 접촉 방지 마진</div>
+    <div class="val amber">우벽 1.46 m (타이어 여유 0.88 m)</div>
+    <div class="sub">12-05 09:15 1.92G 벽접촉 차단 기준</div>
+  </div>
+  <div class="kpi">
+    <div class="label">주요 고위험 요철 지점</div>
+    <div class="val amber">L-B8 (70%), R-B2 (81%), R-B4 (+3.88 dB)</div>
+    <div class="sub">포털 이음매 중앙 정면 통과 원칙</div>
+  </div>
+</section>
+
+<nav class="tabs" role="tablist">
+  <button class="active" data-tab="overview">통합 및 벽면 역설계 검증</button>
+  <button data-tab="ltrack">L 트랙 (12 코너 + 10 요철)</button>
+  <button data-tab="rtrack">R 트랙 (10 코너 + 10 요철)</button>
+  <button data-tab="zoom">4분할 고배율 정밀 아틀라스</button>
+  <button data-tab="bumps">20개 요철 전체 비교표</button>
+</nav>
+
+<main>
+  <section id="tab-overview" class="tab-panel active">
+    <div class="map-grid">
+      <div class="map-card">
+        <h3><span>05. L & R 통합 레코드 라인 (벽면 내부 구속)</span><span class="pill pill-l">클릭 확대</span></h3>
+        <img src="maps/05_LR_combined_record_lines_on_walls.png" alt="L R 통합 레코드 라인" onclick="openZoom(this.src)">
+        <div class="cap">동쪽 건물 Bay 1(R), Bay 2(L)에서 출발해 터널 2개를 거쳐 서쪽 황/흑 쿠션으로 도달하는 통합 라인입니다.</div>
+      </div>
+      <div class="map-card">
+        <h3><span>01. L & R 좌우 벽면 역설계 전체 검증</span><span class="pill pill-r">클릭 확대</span></h3>
+        <img src="maps/01_LR_wall_reverse_engineering_verification.png" alt="L R 벽면 역설계 전체" onclick="openZoom(this.src)">
+        <div class="cap">적갈색 노면 분할과 거리 변환으로 추출한 실제 좌우 벽면입니다 (L 100.00%, R 99.64% 아스팔트 적중).</div>
+      </div>
+      <div class="map-card" style="grid-column: 1 / -1;">
+        <h3><span>02. L & R 좌우 벽면 역설계 4분할 확대 검증</span><span class="pill pill-l">클릭 확대</span></h3>
+        <img src="maps/02_LR_wall_reverse_engineering_zooms.png" alt="벽면 역설계 4분할 검증" onclick="openZoom(this.src)">
+        <div class="cap">출발 에이프런, 터널 1, S5-BOOSTER, 터널 2 출구 및 피니시 슈트 경계 일치 여부를 확인한 화면입니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-ltrack" class="tab-panel">
+    <div class="map-card" style="margin-bottom: 18px;">
+      <h3><span>03. L 트랙 역설계 벽면, 12 Apex 화살표, 10 요철 화살표 및 레코드 라인</span><span class="pill pill-l">클릭 확대</span></h3>
+      <img src="maps/03_L_track_walls_apex_bumps_record_line.png" alt="L 트랙 전체 화살표 맵" onclick="openZoom(this.src)">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>코너</th><th>섹터</th><th>방향</th><th>거리(m)</th><th>노면폭(m)</th>
+            <th>진입(좌/우m)</th><th>Apex(좌/우m)</th><th>탈출(좌/우m)</th><th>타이어 여유</th>
+            <th>반경 변화</th><th>인접 요철</th><th>Wet+Yoke 공략</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-l-corners"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tab-rtrack" class="tab-panel">
+    <div class="map-card" style="margin-bottom: 18px;">
+      <h3><span>04. R 트랙 역설계 벽면, 10 Apex 화살표, 10 요철 화살표 및 09:15 경고 라인</span><span class="pill pill-r">클릭 확대</span></h3>
+      <img src="maps/04_R_track_walls_apex_bumps_record_line.png" alt="R 트랙 전체 화살표 맵" onclick="openZoom(this.src)">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>코너</th><th>섹터</th><th>방향</th><th>거리(m)</th><th>노면폭(m)</th>
+            <th>진입(좌/우m)</th><th>Apex(좌/우m)</th><th>탈출(좌/우m)</th><th>타이어 여유</th>
+            <th>반경 변화</th><th>인접 요철</th><th>Wet+Yoke 공략</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-r-corners"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tab-zoom" class="tab-panel">
+    <div class="map-grid">
+      <div class="map-card">
+        <h3><span>06. L 트랙 4분할 고배율 코너 및 벽면 거리 아틀라스</span><span class="pill pill-l">클릭 확대</span></h3>
+        <img src="maps/06_L_track_corners_highzoom_atlas.png" alt="L 트랙 고배율 아틀라스" onclick="openZoom(this.src)">
+      </div>
+      <div class="map-card">
+        <h3><span>07. R 트랙 4분할 고배율 코너 및 벽면 거리 아틀라스</span><span class="pill pill-r">클릭 확대</span></h3>
+        <img src="maps/07_R_track_corners_highzoom_atlas.png" alt="R 트랙 고배율 아틀라스" onclick="openZoom(this.src)">
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-bumps" class="tab-panel">
+    <div class="toolbar">
+      <select id="bump-filter-track">
+        <option value="ALL">전체 트랙 (L + R)</option>
+        <option value="L">L 트랙 (L-B1 - L-B10)</option>
+        <option value="R">R 트랙 (R-B1 - R-B10)</option>
+      </select>
+      <input id="bump-search" type="text" placeholder="요철 ID, 위치 설명 검색...">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>트랙</th><th>섹터</th><th>거리(m)</th><th>좌벽(m)</th><th>우벽(m)</th>
+            <th>타이어 여유</th><th>바운스(%)</th><th>타격(%)</th><th>물보라(dB)</th><th>위험지수</th>
+            <th>요철 설명</th><th>Wet+Yoke 대응</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-bumps"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" onclick="closeZoom(event)">
+  <button class="close-btn" onclick="closeZoom(event)">닫기 (ESC)</button>
+  <img id="lightbox-img" src="" alt="확대 지도">
+</div>
+
+<script>
+const ATLAS_DATA = {"corners": [{"corner_id": "L-C1", "track": "L", "sector": "1", "direction": "우회전", "u_entry": "189.0", "u_apex": "209.0", "u_exit": "247.0", "apex_dist_m": "59.9", "entry_t_frac": "0.731", "entry_dist_left_m": "2.22", "entry_dist_right_m": "0.82", "apex_t_frac": "0.742", "apex_track_width_m": "3.15", "apex_dist_left_m": "2.34", "apex_dist_right_m": "0.81", "apex_min_wall_dist_m": "0.81", "apex_tire_clearance_m": "0.23", "exit_t_frac": "0.449", "exit_dist_left_m": "1.54", "exit_dist_right_m": "1.89", "centerline_radius_m": "11.18", "record_line_radius_m": "11.7", "radius_gain_pct": "4.6", "apex_x": "2430.5", "apex_y": "1282.1", "nearby_bumps": "L-B2,L-B3", "wet_yoke_tip": "젖은 노면에서는 L-C1 탈출 L-B3 패치 위 조향 고정, 불필요한 카운터스티어 차단"}, {"corner_id": "L-C2", "track": "L", "sector": "1", "direction": "우회전", "u_entry": "261.0", "u_apex": "279.0", "u_exit": "293.0", "apex_dist_m": "92.5", "entry_t_frac": "0.525", "entry_dist_left_m": "1.79", "entry_dist_right_m": "1.62", "apex_t_frac": "0.661", "apex_track_width_m": "3.18", "apex_dist_left_m": "2.1", "apex_dist_right_m": "1.08", "apex_min_wall_dist_m": "1.08", "apex_tire_clearance_m": "0.5", "exit_t_frac": "0.537", "exit_dist_left_m": "1.74", "exit_dist_right_m": "1.5", "centerline_radius_m": "16.03", "record_line_radius_m": "18.29", "radius_gain_pct": "14.1", "apex_x": "2390.3", "apex_y": "1031.0", "nearby_bumps": "없음", "wet_yoke_tip": "요크 타각 전환을 빠르게 치지 말고 0.3초 여유로 부드럽게 좌측 이동"}, {"corner_id": "L-C3", "track": "L", "sector": "2", "direction": "좌회전", "u_entry": "299.0", "u_apex": "325.0", "u_exit": "351.0", "apex_dist_m": "136.3", "entry_t_frac": "0.433", "entry_dist_left_m": "1.39", "entry_dist_right_m": "1.82", "apex_t_frac": "0.309", "apex_track_width_m": "2.63", "apex_dist_left_m": "0.81", "apex_dist_right_m": "1.82", "apex_min_wall_dist_m": "0.81", "apex_tire_clearance_m": "0.23", "exit_t_frac": "0.563", "exit_dist_left_m": "1.68", "exit_dist_right_m": "1.3", "centerline_radius_m": "7.96", "record_line_radius_m": "11.52", "radius_gain_pct": "44.7", "apex_x": "2491.8", "apex_y": "744.4", "nearby_bumps": "L-B4", "wet_yoke_tip": "터널 입구 직전 좌-우 연속 전환이므로 요크 그립 균형 유지 필수"}, {"corner_id": "L-C4", "track": "L", "sector": "2", "direction": "우회전", "u_entry": "353.0", "u_apex": "361.0", "u_exit": "373.0", "apex_dist_m": "163.0", "entry_t_frac": "0.609", "entry_dist_left_m": "1.96", "entry_dist_right_m": "1.25", "apex_t_frac": "0.572", "apex_track_width_m": "3.13", "apex_dist_left_m": "1.79", "apex_dist_right_m": "1.34", "apex_min_wall_dist_m": "1.34", "apex_tire_clearance_m": "0.76", "exit_t_frac": "0.5", "exit_dist_left_m": "1.49", "exit_dist_right_m": "1.49", "centerline_radius_m": "42.77", "record_line_radius_m": "37.96", "radius_gain_pct": "-11.2", "apex_x": "2282.9", "apex_y": "759.9", "nearby_bumps": "L-B4", "wet_yoke_tip": "터널 입구 포털 L-B4 이음매에서 핸들이 꺾여 있으면 젖은 요크 킥백 발생 주의"}, {"corner_id": "L-C5", "track": "L", "sector": "3", "direction": "우회전", "u_entry": "427.0", "u_apex": "447.0", "u_exit": "499.0", "apex_dist_m": "239.9", "entry_t_frac": "0.652", "entry_dist_left_m": "1.95", "entry_dist_right_m": "1.04", "apex_t_frac": "0.722", "apex_track_width_m": "2.7", "apex_dist_left_m": "1.95", "apex_dist_right_m": "0.75", "apex_min_wall_dist_m": "0.75", "apex_tire_clearance_m": "0.17", "exit_t_frac": "0.449", "exit_dist_left_m": "1.48", "exit_dist_right_m": "1.81", "centerline_radius_m": "14.91", "record_line_radius_m": "15.09", "radius_gain_pct": "1.2", "apex_x": "1697.3", "apex_y": "732.9", "nearby_bumps": "L-B6", "wet_yoke_tip": "투안 71.966s(1.11G)처럼 초입에 매끄럽게 횡G를 1.02G 이상 얹되 톱질 조향 금지"}, {"corner_id": "L-C6", "track": "L", "sector": "4", "direction": "좌회전", "u_entry": "505.0", "u_apex": "545.0", "u_exit": "565.0", "apex_dist_m": "299.9", "entry_t_frac": "0.477", "entry_dist_left_m": "1.61", "entry_dist_right_m": "1.76", "apex_t_frac": "0.289", "apex_track_width_m": "2.6", "apex_dist_left_m": "0.75", "apex_dist_right_m": "1.85", "apex_min_wall_dist_m": "0.75", "apex_tire_clearance_m": "0.17", "exit_t_frac": "0.439", "exit_dist_left_m": "1.37", "exit_dist_right_m": "1.76", "centerline_radius_m": "9.63", "record_line_radius_m": "10.22", "radius_gain_pct": "6.1", "apex_x": "1775.7", "apex_y": "338.5", "nearby_bumps": "없음", "wet_yoke_tip": "애월처럼 좌측 인코스 0.5m 좁히기가 S4 전체 +0.1-0.25s 단축의 원천"}, {"corner_id": "L-C7", "track": "L", "sector": "4", "direction": "좌회전", "u_entry": "585.0", "u_apex": "599.0", "u_exit": "611.0", "apex_dist_m": "335.6", "entry_t_frac": "0.458", "entry_dist_left_m": "1.5", "entry_dist_right_m": "1.77", "apex_t_frac": "0.328", "apex_track_width_m": "3.05", "apex_dist_left_m": "1.0", "apex_dist_right_m": "2.05", "apex_min_wall_dist_m": "1.0", "apex_tire_clearance_m": "0.42", "exit_t_frac": "0.433", "exit_dist_left_m": "1.41", "exit_dist_right_m": "1.84", "centerline_radius_m": "17.38", "record_line_radius_m": "19.62", "radius_gain_pct": "12.9", "apex_x": "1558.5", "apex_y": "513.3", "nearby_bumps": "없음", "wet_yoke_tip": "빗물에서 조향량을 아끼면(작업량 5.7 대 8.3) 탈출 속도가 살아남"}, {"corner_id": "L-C8", "track": "L", "sector": "5", "direction": "우회전", "u_entry": "619.0", "u_apex": "653.0", "u_exit": "697.0", "apex_dist_m": "389.3", "entry_t_frac": "0.473", "entry_dist_left_m": "1.46", "entry_dist_right_m": "1.63", "apex_t_frac": "0.708", "apex_track_width_m": "3.08", "apex_dist_left_m": "2.18", "apex_dist_right_m": "0.9", "apex_min_wall_dist_m": "0.9", "apex_tire_clearance_m": "0.32", "exit_t_frac": "0.439", "exit_dist_left_m": "1.42", "exit_dist_right_m": "1.81", "centerline_radius_m": "13.87", "record_line_radius_m": "14.38", "radius_gain_pct": "3.7", "apex_x": "1303.6", "apex_y": "773.7", "nearby_bumps": "L-B7", "wet_yoke_tip": "L트랙 S5는 횡G 미션이 없으므로 무리한 그립 압박 대신 안정적 탈출 속도 우선"}, {"corner_id": "L-C9", "track": "L", "sector": "6", "direction": "좌회전", "u_entry": "731.0", "u_apex": "759.0", "u_exit": "799.0", "apex_dist_m": "466.2", "entry_t_frac": "0.437", "entry_dist_left_m": "1.42", "entry_dist_right_m": "1.83", "apex_t_frac": "0.335", "apex_track_width_m": "2.82", "apex_dist_left_m": "0.94", "apex_dist_right_m": "1.88", "apex_min_wall_dist_m": "0.94", "apex_tire_clearance_m": "0.36", "exit_t_frac": "0.502", "exit_dist_left_m": "1.64", "exit_dist_right_m": "1.62", "centerline_radius_m": "18.16", "record_line_radius_m": "18.35", "radius_gain_pct": "1.1", "apex_x": "1273.0", "apex_y": "213.2", "nearby_bumps": "없음", "wet_yoke_tip": "S6 좌-우 전환 시 요크 급조작 억제 (71.242s S6 -107ms 우위 요인)"}, {"corner_id": "L-C10", "track": "L", "sector": "6", "direction": "우회전", "u_entry": "803.0", "u_apex": "813.0", "u_exit": "825.0", "apex_dist_m": "502.2", "entry_t_frac": "0.559", "entry_dist_left_m": "1.84", "entry_dist_right_m": "1.46", "apex_t_frac": "0.594", "apex_track_width_m": "3.37", "apex_dist_left_m": "2.0", "apex_dist_right_m": "1.37", "apex_min_wall_dist_m": "1.37", "apex_tire_clearance_m": "0.79", "exit_t_frac": "0.496", "exit_dist_left_m": "1.68", "exit_dist_right_m": "1.7", "centerline_radius_m": "22.67", "record_line_radius_m": "31.33", "radius_gain_pct": "38.2", "apex_x": "1080.9", "apex_y": "377.7", "nearby_bumps": "없음", "wet_yoke_tip": "젖은 흰색 페인트(BOOSTER) 위에서 타각이 남아 있으면 미세 휠스핀 발생, 직진 정렬 필수"}, {"corner_id": "L-C11", "track": "L", "sector": "7", "direction": "우회전", "u_entry": "845.0", "u_apex": "859.0", "u_exit": "883.0", "apex_dist_m": "549.2", "entry_t_frac": "0.497", "entry_dist_left_m": "1.54", "entry_dist_right_m": "1.56", "apex_t_frac": "0.506", "apex_track_width_m": "3.09", "apex_dist_left_m": "1.56", "apex_dist_right_m": "1.53", "apex_min_wall_dist_m": "1.53", "apex_tire_clearance_m": "0.95", "exit_t_frac": "0.49", "exit_dist_left_m": "1.59", "exit_dist_right_m": "1.65", "centerline_radius_m": "579.3", "record_line_radius_m": "782.57", "radius_gain_pct": "35.1", "apex_x": "873.8", "apex_y": "710.4", "nearby_bumps": "L-B8", "wet_yoke_tip": "L-B8 포털 턱에서 57 km/h 고속 킥백 주의, 절대 한 손 느슨히 잡지 말 것"}, {"corner_id": "L-C12", "track": "L", "sector": "8", "direction": "우회전", "u_entry": "899.0", "u_apex": "921.0", "u_exit": "977.0", "apex_dist_m": "632.9", "entry_t_frac": "0.53", "entry_dist_left_m": "1.82", "entry_dist_right_m": "1.61", "apex_t_frac": "0.654", "apex_track_width_m": "3.22", "apex_dist_left_m": "2.11", "apex_dist_right_m": "1.12", "apex_min_wall_dist_m": "1.12", "apex_tire_clearance_m": "0.54", "exit_t_frac": "0.501", "exit_dist_left_m": "0.88", "exit_dist_right_m": "0.88", "centerline_radius_m": "22.67", "record_line_radius_m": "30.05", "radius_gain_pct": "32.6", "apex_x": "398.0", "apex_y": "1135.7", "nearby_bumps": "L-B9,L-B10", "wet_yoke_tip": "결선 피니시 58 km/h 근처 고속 구간이므로 L-B9/B10에서 과조타 없이 부드럽게 마무리"}, {"corner_id": "R-C1", "track": "R", "sector": "1", "direction": "우회전", "u_entry": "203.0", "u_apex": "219.0", "u_exit": "247.0", "apex_dist_m": "50.0", "entry_t_frac": "0.664", "entry_dist_left_m": "1.54", "entry_dist_right_m": "0.78", "apex_t_frac": "0.692", "apex_track_width_m": "2.53", "apex_dist_left_m": "1.75", "apex_dist_right_m": "0.78", "apex_min_wall_dist_m": "0.78", "apex_tire_clearance_m": "0.2", "exit_t_frac": "0.498", "exit_dist_left_m": "1.78", "exit_dist_right_m": "1.8", "centerline_radius_m": "7.8", "record_line_radius_m": "7.95", "radius_gain_pct": "1.9", "apex_x": "2464.0", "apex_y": "1261.0", "nearby_bumps": "R-B2", "wet_yoke_tip": "R-B2(17.48s) 바운스가 R트랙 최고 수준이므로 탈출 시 차체 안정 유지"}, {"corner_id": "R-C2", "track": "R", "sector": "1", "direction": "우회전", "u_entry": "257.0", "u_apex": "275.0", "u_exit": "289.0", "apex_dist_m": "78.7", "entry_t_frac": "0.495", "entry_dist_left_m": "1.6", "entry_dist_right_m": "1.63", "apex_t_frac": "0.661", "apex_track_width_m": "3.07", "apex_dist_left_m": "2.03", "apex_dist_right_m": "1.04", "apex_min_wall_dist_m": "1.04", "apex_tire_clearance_m": "0.46", "exit_t_frac": "0.572", "exit_dist_left_m": "1.86", "exit_dist_right_m": "1.39", "centerline_radius_m": "12.3", "record_line_radius_m": "14.11", "radius_gain_pct": "14.6", "apex_x": "2427.0", "apex_y": "1043.0", "nearby_bumps": "없음", "wet_yoke_tip": "무리한 조타 대신 다음 S2 좌코너 아웃 진입 각 확보에 집중"}, {"corner_id": "R-C3", "track": "R", "sector": "2", "direction": "좌회전", "u_entry": "293.0", "u_apex": "319.0", "u_exit": "357.0", "apex_dist_m": "123.8", "entry_t_frac": "0.533", "entry_dist_left_m": "1.73", "entry_dist_right_m": "1.52", "apex_t_frac": "0.321", "apex_track_width_m": "2.67", "apex_dist_left_m": "0.86", "apex_dist_right_m": "1.82", "apex_min_wall_dist_m": "0.86", "apex_tire_clearance_m": "0.28", "exit_t_frac": "0.544", "exit_dist_left_m": "1.8", "exit_dist_right_m": "1.51", "centerline_radius_m": "15.31", "record_line_radius_m": "17.04", "radius_gain_pct": "11.3", "apex_x": "2541.4", "apex_y": "738.9", "nearby_bumps": "R-B3", "wet_yoke_tip": "S2 좌-우 시케인 전환이 부드러울수록 터널 진입 속도 유지"}, {"corner_id": "R-C4", "track": "R", "sector": "2", "direction": "우회전", "u_entry": "359.0", "u_apex": "369.0", "u_exit": "383.0", "apex_dist_m": "161.8", "entry_t_frac": "0.548", "entry_dist_left_m": "1.8", "entry_dist_right_m": "1.49", "apex_t_frac": "0.56", "apex_track_width_m": "3.23", "apex_dist_left_m": "1.81", "apex_dist_right_m": "1.42", "apex_min_wall_dist_m": "1.42", "apex_tire_clearance_m": "0.84", "exit_t_frac": "0.501", "exit_dist_left_m": "1.63", "exit_dist_right_m": "1.62", "centerline_radius_m": "203.28", "record_line_radius_m": "462.56", "radius_gain_pct": "127.5", "apex_x": "2250.0", "apex_y": "723.9", "nearby_bumps": "R-B3", "wet_yoke_tip": "터널 입구는 건조, 출구(R-B4)는 젖음(+3.88 dB 물보라) 급전환 구간"}, {"corner_id": "R-C5", "track": "R", "sector": "3", "direction": "우회전", "u_entry": "427.0", "u_apex": "445.0", "u_exit": "483.0", "apex_dist_m": "233.2", "entry_t_frac": "0.642", "entry_dist_left_m": "2.14", "entry_dist_right_m": "1.19", "apex_t_frac": "0.591", "apex_track_width_m": "3.56", "apex_dist_left_m": "2.11", "apex_dist_right_m": "1.46", "apex_min_wall_dist_m": "1.46", "apex_tire_clearance_m": "0.88", "exit_t_frac": "0.517", "exit_dist_left_m": "1.74", "exit_dist_right_m": "1.63", "centerline_radius_m": "11.71", "record_line_radius_m": "11.0", "radius_gain_pct": "-6.0", "apex_x": "1726.6", "apex_y": "690.1", "nearby_bumps": "R-B5", "wet_yoke_tip": "09:15 1.92G 벽 접촉 교훈: 터널1 탈출 직후 노면 젖음 때문에 조기 턴인 금지, 에이펙스 0.5m 여유 확보 시 안전하게 1.15-1.25G 달성"}, {"corner_id": "R-C6", "track": "R", "sector": "4", "direction": "좌회전", "u_entry": "489.0", "u_apex": "539.0", "u_exit": "569.0", "apex_dist_m": "280.3", "entry_t_frac": "0.466", "entry_dist_left_m": "1.59", "entry_dist_right_m": "1.82", "apex_t_frac": "0.298", "apex_track_width_m": "3.29", "apex_dist_left_m": "0.98", "apex_dist_right_m": "2.31", "apex_min_wall_dist_m": "0.98", "apex_tire_clearance_m": "0.4", "exit_t_frac": "0.407", "exit_dist_left_m": "1.27", "exit_dist_right_m": "1.85", "centerline_radius_m": "15.22", "record_line_radius_m": "15.64", "radius_gain_pct": "2.7", "apex_x": "1870.6", "apex_y": "368.0", "nearby_bumps": "R-B6", "wet_yoke_tip": "요크 진동을 최소화하고 일정한 좌타각으로 아크(Arc) 유지"}, {"corner_id": "R-C7", "track": "R", "sector": "4", "direction": "좌회전", "u_entry": "587.0", "u_apex": "601.0", "u_exit": "613.0", "apex_dist_m": "335.5", "entry_t_frac": "0.519", "entry_dist_left_m": "1.76", "entry_dist_right_m": "1.63", "apex_t_frac": "0.284", "apex_track_width_m": "3.14", "apex_dist_left_m": "0.89", "apex_dist_right_m": "2.25", "apex_min_wall_dist_m": "0.89", "apex_tire_clearance_m": "0.31", "exit_t_frac": "0.344", "exit_dist_left_m": "1.13", "exit_dist_right_m": "2.14", "centerline_radius_m": "19.4", "record_line_radius_m": "23.64", "radius_gain_pct": "21.8", "apex_x": "1527.8", "apex_y": "491.2", "nearby_bumps": "없음", "wet_yoke_tip": "R-C7 탈출 시 우측으로 너무 늦게 빠져나오면 S5 WARM-UP 1.40G 회전각 부족"}, {"corner_id": "R-C8", "track": "R", "sector": "5", "direction": "우회전", "u_entry": "623.0", "u_apex": "651.0", "u_exit": "683.0", "apex_dist_m": "386.4", "entry_t_frac": "0.375", "entry_dist_left_m": "1.22", "entry_dist_right_m": "2.04", "apex_t_frac": "0.691", "apex_track_width_m": "3.35", "apex_dist_left_m": "2.32", "apex_dist_right_m": "1.04", "apex_min_wall_dist_m": "1.04", "apex_tire_clearance_m": "0.46", "exit_t_frac": "0.405", "exit_dist_left_m": "1.41", "exit_dist_right_m": "2.08", "centerline_radius_m": "8.62", "record_line_radius_m": "9.68", "radius_gain_pct": "12.3", "apex_x": "1301.7", "apex_y": "723.2", "nearby_bumps": "R-B7", "wet_yoke_tip": "약우천 시 S5 인코스 흰선 안쪽 그립이 남아 있으면 WARM-UP 도전, 미끄러우면 58km/h 대신 안전 탈출 우선"}, {"corner_id": "R-C9", "track": "R", "sector": "6", "direction": "좌회전", "u_entry": "723.0", "u_apex": "757.0", "u_exit": "809.0", "apex_dist_m": "456.9", "entry_t_frac": "0.44", "entry_dist_left_m": "1.48", "entry_dist_right_m": "1.89", "apex_t_frac": "0.303", "apex_track_width_m": "3.23", "apex_dist_left_m": "0.98", "apex_dist_right_m": "2.25", "apex_min_wall_dist_m": "0.98", "apex_tire_clearance_m": "0.4", "exit_t_frac": "0.542", "exit_dist_left_m": "1.87", "exit_dist_right_m": "1.58", "centerline_radius_m": "16.64", "record_line_radius_m": "19.27", "radius_gain_pct": "15.9", "apex_x": "1316.5", "apex_y": "191.6", "nearby_bumps": "없음", "wet_yoke_tip": "S7 부스터 직진 진입 정렬이 0.5초 이상 가속 차이를 만듦"}, {"corner_id": "R-C10", "track": "R", "sector": "8", "direction": "우회전", "u_entry": "911.0", "u_apex": "933.0", "u_exit": "989.0", "apex_dist_m": "630.6", "entry_t_frac": "0.53", "entry_dist_left_m": "1.7", "entry_dist_right_m": "1.5", "apex_t_frac": "0.623", "apex_track_width_m": "3.01", "apex_dist_left_m": "1.88", "apex_dist_right_m": "1.14", "apex_min_wall_dist_m": "1.14", "apex_tire_clearance_m": "0.56", "exit_t_frac": "0.504", "exit_dist_left_m": "0.84", "exit_dist_right_m": "0.83", "centerline_radius_m": "29.91", "record_line_radius_m": "42.28", "radius_gain_pct": "41.4", "apex_x": "394.8", "apex_y": "1094.2", "nearby_bumps": "R-B9,R-B10", "wet_yoke_tip": "R-B9 물보라 구간에서 57-58 km/h 고속이므로 조향 급수정 시 오버스티어 위험"}], "bumps": [{"bump_id": "L-B1", "track": "L", "sector": "1", "u": "75.0", "dist_m": "19.1", "x": "2690.7", "y": "1139.1", "rec_t_frac": "0.498", "track_width_m": "2.25", "dist_left_m": "1.12", "dist_right_m": "1.13", "tire_clearance_m": "0.54", "vert_hit_pct": "11.7", "rattle_hit_pct": "0.0", "wet_am_spray_excess_db": "-1.74", "composite_score": "0.638", "hazard_summary": "출발 갠트리/스피드 돔 지붕 종료부 바닥 횡단 이음매 및 배수 트랜지션", "wet_yoke_action": "직진 가속 구간 중앙 주행, 요크 중립 유지"}, {"bump_id": "L-B2", "track": "L", "sector": "1", "u": "199.0", "dist_m": "56.7", "x": "2452.4", "y": "1293.9", "rec_t_frac": "0.736", "track_width_m": "3.07", "dist_left_m": "2.26", "dist_right_m": "0.81", "tire_clearance_m": "0.23", "vert_hit_pct": "27.3", "rattle_hit_pct": "3.9", "wet_am_spray_excess_db": "-2.28", "composite_score": "0.899", "hazard_summary": "L-C1 우회전 진입 직전 가로 패치 및 타이어 마크 노면 경계", "wet_yoke_action": "진입 직전 직진 제동/감속을 끝내고 부드럽게 턴인"}, {"bump_id": "L-B3", "track": "L", "sector": "1", "u": "237.0", "dist_m": "73.8", "x": "2383.1", "y": "1183.9", "rec_t_frac": "0.469", "track_width_m": "3.45", "dist_left_m": "1.62", "dist_right_m": "1.83", "tire_clearance_m": "1.04", "vert_hit_pct": "54.5", "rattle_hit_pct": "7.8", "wet_am_spray_excess_db": "1.03", "composite_score": "1.182", "hazard_summary": "L-C1 탈출구 가로 패치 이음매 + 젖은 노면 물보라 증가(+1.03 dB)", "wet_yoke_action": "54% 고확률 바운스 구간, 차체 기울어진 상태 급조타 금지"}, {"bump_id": "L-B4", "track": "L", "sector": "2", "u": "363.0", "dist_m": "164.5", "x": "2270.3", "y": "760.1", "rec_t_frac": "0.557", "track_width_m": "3.12", "dist_left_m": "1.74", "dist_right_m": "1.38", "tire_clearance_m": "0.8", "vert_hit_pct": "71.4", "rattle_hit_pct": "5.2", "wet_am_spray_excess_db": "-0.83", "composite_score": "0.643", "hazard_summary": "1번 아치 터널 진입 입구 콘크리트 문턱 팽창 이음매", "wet_yoke_action": "71% 바운스, 입구 진입 전 미리 차체 수평 정렬 후 정면 통과"}, {"bump_id": "L-B5", "track": "L", "sector": "3", "u": "403.0", "dist_m": "206.5", "x": "1927.4", "y": "788.2", "rec_t_frac": "0.505", "track_width_m": "3.04", "dist_left_m": "1.54", "dist_right_m": "1.51", "tire_clearance_m": "0.93", "vert_hit_pct": "68.8", "rattle_hit_pct": "5.2", "wet_am_spray_excess_db": "1.34", "composite_score": "0.987", "hazard_summary": "1번 터널 탈출 포털 이음매 + 건조->젖은 노면 급전환점(+1.34 dB)", "wet_yoke_action": "69% 바운스, 터널 출구 직후 젖은 패치 위 급제동/급선회 금지"}, {"bump_id": "L-B6", "track": "L", "sector": "3", "u": "455.0", "dist_m": "246.2", "x": "1689.6", "y": "682.7", "rec_t_frac": "0.652", "track_width_m": "3.18", "dist_left_m": "2.07", "dist_right_m": "1.1", "tire_clearance_m": "0.52", "vert_hit_pct": "49.4", "rattle_hit_pct": "5.2", "wet_am_spray_excess_db": "-2.77", "composite_score": "1.004", "hazard_summary": "S3(L-C5) 대우회전 에이펙스 정점 가로 포장 이음매", "wet_yoke_action": "49% 바운스, M2 1.00G 형성 순간이므로 일정 타각 고정으로 그립 보존"}, {"bump_id": "L-B7", "track": "L", "sector": "5", "u": "691.0", "dist_m": "419.5", "x": "1287.2", "y": "552.2", "rec_t_frac": "0.38", "track_width_m": "3.44", "dist_left_m": "1.31", "dist_right_m": "2.13", "tire_clearance_m": "0.73", "vert_hit_pct": "35.1", "rattle_hit_pct": "5.2", "wet_am_spray_excess_db": "-2.2", "composite_score": "0.631", "hazard_summary": "S5(L-C8) 우회전 탈출 직선부 가로 이음매 및 배수 딥", "wet_yoke_action": "35% 바운스, 탈출 가속 시 요크가 흔들리지 않게 양손 압력 균형"}, {"bump_id": "L-B8", "track": "L", "sector": "7", "u": "879.0", "dist_m": "579.0", "x": "741.9", "y": "920.7", "rec_t_frac": "0.497", "track_width_m": "3.08", "dist_left_m": "1.53", "dist_right_m": "1.55", "tire_clearance_m": "0.95", "vert_hit_pct": "70.1", "rattle_hit_pct": "13.0", "wet_am_spray_excess_db": "0.1", "composite_score": "2.137", "hazard_summary": "2번 터널 탈출구 콘크리트 문턱 (57 km/h 고속 포털 이음매)", "wet_yoke_action": "L트랙 복합 요철 1위(2.137, 바운스 70%, 타격 13%), 양손 고정 직진 통과"}, {"bump_id": "L-B9", "track": "L", "sector": "8", "u": "917.0", "dist_m": "627.6", "x": "440.0", "y": "1144.2", "rec_t_frac": "0.598", "track_width_m": "3.35", "dist_left_m": "2.01", "dist_right_m": "1.35", "tire_clearance_m": "0.77", "vert_hit_pct": "23.4", "rattle_hit_pct": "15.6", "wet_am_spray_excess_db": "0.44", "composite_score": "1.646", "hazard_summary": "S8(L-C12) 최종 우회전 에이펙스 전 노면 타격/우측 이음매", "wet_yoke_action": "16% 타격 진동, 연석 바짝 붙기보다 0.4m 여유 라인으로 충격 회피"}, {"bump_id": "L-B10", "track": "L", "sector": "8", "u": "957.0", "dist_m": "669.8", "x": "223.8", "y": "909.8", "rec_t_frac": "0.531", "track_width_m": "3.71", "dist_left_m": "1.97", "dist_right_m": "1.74", "tire_clearance_m": "1.16", "vert_hit_pct": "20.8", "rattle_hit_pct": "14.3", "wet_am_spray_excess_db": "0.84", "composite_score": "1.082", "hazard_summary": "S8 피니시 황/흑 쿠션 진입 직전 배수 가로 이음매(+0.84 dB 물보라)", "wet_yoke_action": "고속 직선 중앙 정렬 상태에서 부드럽게 통과"}, {"bump_id": "R-B1", "track": "R", "sector": "1", "u": "117.0", "dist_m": "26.1", "x": "2618.1", "y": "1175.2", "rec_t_frac": "0.497", "track_width_m": "2.48", "dist_left_m": "1.24", "dist_right_m": "1.25", "tire_clearance_m": "0.66", "vert_hit_pct": "26.9", "rattle_hit_pct": "1.3", "wet_am_spray_excess_db": "-2.89", "composite_score": "0.752", "hazard_summary": "S1 출발 직선 고가 교각 하단 종료부 가로 팽창 이음매", "wet_yoke_action": "27% 바운스, 직진 중앙 유지"}, {"bump_id": "R-B2", "track": "R", "sector": "1", "u": "231.0", "dist_m": "56.2", "x": "2432.3", "y": "1224.0", "rec_t_frac": "0.613", "track_width_m": "3.05", "dist_left_m": "1.87", "dist_right_m": "1.18", "tire_clearance_m": "0.6", "vert_hit_pct": "80.8", "rattle_hit_pct": "5.1", "wet_am_spray_excess_db": "-3.31", "composite_score": "1.575", "hazard_summary": "R-C1 탈출 직후 내리막 급경사 전환 패치 (R트랙 바운스 빈도 1위)", "wet_yoke_action": "81% 바운스, R-C1 탈출 후 핸들을 먼저 풀고 직진 자세로 충격 흡수"}, {"bump_id": "R-B3", "track": "R", "sector": "2", "u": "367.0", "dist_m": "159.3", "x": "2271.2", "y": "724.3", "rec_t_frac": "0.559", "track_width_m": "3.23", "dist_left_m": "1.8", "dist_right_m": "1.42", "tire_clearance_m": "0.84", "vert_hit_pct": "51.3", "rattle_hit_pct": "5.1", "wet_am_spray_excess_db": "-0.8", "composite_score": "0.508", "hazard_summary": "1번 아치 터널 진입 직전 S2 연결부 콘크리트 포털 이음매", "wet_yoke_action": "51% 바운스, 터널 아치 중심 조준 완료 후 통과"}, {"bump_id": "R-B4", "track": "R", "sector": "3", "u": "405.0", "dist_m": "203.4", "x": "1912.5", "y": "754.9", "rec_t_frac": "0.486", "track_width_m": "3.28", "dist_left_m": "1.59", "dist_right_m": "1.68", "tire_clearance_m": "1.01", "vert_hit_pct": "71.8", "rattle_hit_pct": "3.8", "wet_am_spray_excess_db": "3.88", "composite_score": "1.118", "hazard_summary": "1번 터널 탈출 포털 이음매 + 야외 젖은 노면(+3.88 dB 최강 물보라!)", "wet_yoke_action": "72% 바운스 + 최고 물보라 전환점, 출구 직후 급턴인 시 R-C5 스핀/벽접촉 유발"}, {"bump_id": "R-B5", "track": "R", "sector": "3", "u": "457.0", "dist_m": "238.0", "x": "1732.0", "y": "652.4", "rec_t_frac": "0.582", "track_width_m": "3.37", "dist_left_m": "1.96", "dist_right_m": "1.41", "tire_clearance_m": "0.83", "vert_hit_pct": "64.1", "rattle_hit_pct": "7.7", "wet_am_spray_excess_db": "-2.63", "composite_score": "1.809", "hazard_summary": "S3(R-C5) 에이펙스 탈출 급경사 패치 (복합 요철 점수 1위 1.809)", "wet_yoke_action": "64% 바운스, M2 1.15G+ 달성 후 연석 접촉(09:15 1.92G) 주의하며 매끄럽게 탈출"}, {"bump_id": "R-B6", "track": "R", "sector": "4", "u": "547.0", "dist_m": "287.8", "x": "1831.4", "y": "323.4", "rec_t_frac": "0.299", "track_width_m": "3.19", "dist_left_m": "0.96", "dist_right_m": "2.24", "tire_clearance_m": "0.38", "vert_hit_pct": "39.7", "rattle_hit_pct": "7.7", "wet_am_spray_excess_db": "0.06", "composite_score": "0.513", "hazard_summary": "S4(R-C6) 긴 좌회전 중반 가로 배수 패치 및 노면 색상 경계", "wet_yoke_action": "40% 바운스, 좌연석 0.4m 라인 위 일정 타각 유지"}, {"bump_id": "R-B7", "track": "R", "sector": "5", "u": "647.0", "dist_m": "382.7", "x": "1322.7", "y": "743.6", "rec_t_frac": "0.653", "track_width_m": "3.12", "dist_left_m": "2.04", "dist_right_m": "1.08", "tire_clearance_m": "0.5", "vert_hit_pct": "37.2", "rattle_hit_pct": "3.8", "wet_am_spray_excess_db": "-1.87", "composite_score": "1.121", "hazard_summary": "S5(R-C8) 헤어핀 에이펙스(최대 요 회전 -12.17px) 노면 굴곡", "wet_yoke_action": "37% 바운스, M3 WARM-UP 1.40G 형성 핵심 코너 내측 충격 주의"}, {"bump_id": "R-B8", "track": "R", "sector": "7", "u": "851.0", "dist_m": "534.5", "x": "914.8", "y": "576.6", "rec_t_frac": "0.501", "track_width_m": "3.44", "dist_left_m": "1.72", "dist_right_m": "1.72", "tire_clearance_m": "1.14", "vert_hit_pct": "6.4", "rattle_hit_pct": "25.6", "wet_am_spray_excess_db": "1.0", "composite_score": "1.132", "hazard_summary": "S7 BOOSTER 백색 페인트 직후 교량/직선 노면 이음매", "wet_yoke_action": "R트랙 최고 타격 진동(26%), 54-58 km/h 고속 직진 상태 핸들 미동 금지"}, {"bump_id": "R-B9", "track": "R", "sector": "8", "u": "921.0", "dist_m": "617.1", "x": "503.9", "y": "1105.4", "rec_t_frac": "0.558", "track_width_m": "3.05", "dist_left_m": "1.7", "dist_right_m": "1.35", "tire_clearance_m": "0.77", "vert_hit_pct": "17.9", "rattle_hit_pct": "12.8", "wet_am_spray_excess_db": "2.41", "composite_score": "0.908", "hazard_summary": "2번 터널 탈출 후 S8 진입 고인 물 반사 패치(+2.41 dB 물보라)", "wet_yoke_action": "젖은 노면 물보라 수막 지대, 고속 진입 시 급조타 절대 금지"}, {"bump_id": "R-B10", "track": "R", "sector": "8", "u": "965.0", "dist_m": "662.3", "x": "263.6", "y": "891.1", "rec_t_frac": "0.525", "track_width_m": "3.4", "dist_left_m": "1.78", "dist_right_m": "1.62", "tire_clearance_m": "1.04", "vert_hit_pct": "21.8", "rattle_hit_pct": "9.0", "wet_am_spray_excess_db": "0.29", "composite_score": "1.256", "hazard_summary": "S8 황/흑 피니시 쿠션 직전 가로 이음매", "wet_yoke_action": "22% 바운스, 정중앙 정렬 후 Finish 컷"}], "wall_qa": {"image_shape": [3066, 1702], "n_samples": 1400, "raw_detected_open_air": 1047, "open_air_total": 1120, "L_center_qa": {"open_air_pts": 1120, "asphalt_pct": 100.0, "grass_pct": 0.0, "miss_count": 0}, "R_center_qa": {"open_air_pts": 1120, "asphalt_pct": 99.64, "grass_pct": 0.27, "miss_count": 4}, "L_width_px_med": 26.41, "R_width_px_med": 27.04}, "rec_qa": {"L": {"total_dist_m": 712.6, "arc_px": 5939.16, "m_per_px": 0.11998, "median_track_width_m": 3.171, "min_open_width_m": 2.333, "max_open_width_m": 3.866, "min_open_tire_clearance_m": 0.143, "t_opt_min": 0.289, "t_opt_max": 0.7466, "center_qa": {"open_air_pts": 1124, "asphalt_pct": 100.0, "grass_pct": 0.0, "miss_count": 0}, "record_line_qa": {"open_air_pts": 1124, "asphalt_pct": 100.0, "grass_pct": 0.0, "miss_count": 0}}, "R": {"total_dist_m": 702.6, "arc_px": 5831.44, "m_per_px": 0.12048, "median_track_width_m": 3.261, "min_open_width_m": 2.276, "max_open_width_m": 3.765, "min_open_tire_clearance_m": 0.142, "t_opt_min": 0.283, "t_opt_max": 0.6936, "center_qa": {"open_air_pts": 1130, "asphalt_pct": 99.73, "grass_pct": 0.27, "miss_count": 3}, "record_line_qa": {"open_air_pts": 1130, "asphalt_pct": 100.0, "grass_pct": 0.0, "miss_count": 0}}}};
+
+function renderCornerRows(track, tbodyId) {
+  const tb = document.getElementById(tbodyId);
+  const rows = ATLAS_DATA.corners.filter(function(r) { return r.track === track; });
+  tb.innerHTML = rows.map(function(r) {
+    const isRc5 = r.corner_id === "R-C5";
+    const gainNum = parseFloat(r.radius_gain_pct);
+    const gainSign = gainNum >= 0 ? "+" : "";
+    const pillCls = isRc5 ? "pill-warn" : (track === "L" ? "pill-l" : "pill-r");
+    return "<tr>"
+      + "<td><span class='pill " + pillCls + "'>" + r.corner_id + "</span></td>"
+      + "<td>S" + r.sector + "</td>"
+      + "<td>" + r.direction + "</td>"
+      + "<td>" + r.apex_dist_m + " m</td>"
+      + "<td>" + r.apex_track_width_m + " m</td>"
+      + "<td>" + r.entry_dist_left_m + " / " + r.entry_dist_right_m + "</td>"
+      + "<td><strong>" + r.apex_dist_left_m + " / " + r.apex_dist_right_m + "</strong></td>"
+      + "<td>" + r.exit_dist_left_m + " / " + r.exit_dist_right_m + "</td>"
+      + "<td>" + r.apex_tire_clearance_m + " m</td>"
+      + "<td>" + r.centerline_radius_m + " -> " + r.record_line_radius_m + " m (" + gainSign + r.radius_gain_pct + "%)</td>"
+      + "<td>" + r.nearby_bumps + "</td>"
+      + "<td class='wrap'>" + r.wet_yoke_tip + "</td>"
+      + "</tr>";
+  }).join("");
+}
+
+function renderBumps() {
+  const fTrk = document.getElementById("bump-filter-track").value;
+  const q = document.getElementById("bump-search").value.trim().toLowerCase();
+  const tb = document.getElementById("tbody-bumps");
+  const rows = ATLAS_DATA.bumps.filter(function(b) {
+    if (fTrk !== "ALL" && b.track !== fTrk) return false;
+    if (q) {
+      const hay = (b.bump_id + " " + b.hazard_summary + " " + b.wet_yoke_action).toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+  tb.innerHTML = rows.map(function(b) {
+    const pillCls = b.track === "L" ? "pill-l" : "pill-r";
+    const sp = parseFloat(b.wet_am_spray_excess_db);
+    const spStr = (sp >= 0 ? "+" : "") + b.wet_am_spray_excess_db;
+    return "<tr>"
+      + "<td><span class='pill " + pillCls + "'>" + b.bump_id + "</span></td>"
+      + "<td>" + b.track + "</td>"
+      + "<td>S" + b.sector + "</td>"
+      + "<td>" + b.dist_m + " m</td>"
+      + "<td>" + b.dist_left_m + " m</td>"
+      + "<td>" + b.dist_right_m + " m</td>"
+      + "<td>" + b.tire_clearance_m + " m</td>"
+      + "<td>" + b.vert_hit_pct + "%</td>"
+      + "<td>" + b.rattle_hit_pct + "%</td>"
+      + "<td>" + spStr + " dB</td>"
+      + "<td><strong>" + b.composite_score + "</strong></td>"
+      + "<td class='wrap'>" + b.hazard_summary + "</td>"
+      + "<td class='wrap'>" + b.wet_yoke_action + "</td>"
+      + "</tr>";
+  }).join("");
+}
+
+document.querySelectorAll("nav.tabs button").forEach(function(btn) {
+  btn.addEventListener("click", function() {
+    document.querySelectorAll("nav.tabs button").forEach(function(b) { b.classList.remove("active"); });
+    document.querySelectorAll(".tab-panel").forEach(function(p) { p.classList.remove("active"); });
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.getAttribute("data-tab")).classList.add("active");
+  });
+});
+
+function openZoom(src) {
+  document.getElementById("lightbox-img").src = src;
+  document.getElementById("lightbox").classList.add("open");
+}
+function closeZoom(ev) {
+  if (ev.target.id === "lightbox" || ev.target.classList.contains("close-btn")) {
+    document.getElementById("lightbox").classList.remove("open");
+  }
+}
+document.addEventListener("keydown", function(ev) {
+  if (ev.key === "Escape") document.getElementById("lightbox").classList.remove("open");
+});
+
+document.getElementById("bump-filter-track").addEventListener("change", renderBumps);
+document.getElementById("bump-search").addEventListener("input", renderBumps);
+
+renderCornerRows("L", "tbody-l-corners");
+renderCornerRows("R", "tbody-r-corners");
+renderBumps();
+</script>
+</body>
+</html>

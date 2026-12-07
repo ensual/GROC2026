@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GROC 2026 현장 피트 보드 (연습 및 결선)</title>
+<style>
+  :root {
+    --asphalt: #14161A;
+    --asphalt-2: #1E2229;
+    --chalk: #F6F5F1;
+    --paper: #FFFFFF;
+    --rule: #DEDAD0;
+    --ink: #14161A;
+    --muted: #555C68;
+    --red: #D93025;
+    --gold: #B6851E;
+    --green: #16794B;
+    --blue: #1D648F;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--chalk);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+    line-height: 1.5;
+    padding-bottom: 48px;
+  }
+  .num { font-variant-numeric: tabular-nums; font-weight: 700; }
+
+  /* Header */
+  .pit-header {
+    background: var(--asphalt);
+    color: var(--chalk);
+    padding: 18px 16px 14px;
+    border-bottom: 4px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .pit-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .target-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--asphalt);
+    background: var(--gold);
+    padding: 3px 9px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .mode-btn {
+    border: 1px solid #353B46;
+    background: var(--asphalt-2);
+    color: #CBD1DB;
+    padding: 10px 8px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .mode-btn.active {
+    background: var(--chalk);
+    color: var(--asphalt);
+    border-color: var(--chalk);
+  }
+
+  main { max-width: 680px; margin: 0 auto; padding: 14px 14px 28px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Section blocks */
+  .track-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-left: 5px solid var(--red);
+    padding: 4px 0 4px 10px;
+    margin: 18px 0 10px;
+  }
+  .track-head.r { border-left-color: var(--blue); }
+  .track-head h2 { margin: 0; font-size: 17px; font-weight: 800; }
+  .track-meta { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+  /* Checklist items */
+  .check-list {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .check-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--rule);
+    cursor: pointer;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-item input {
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+    accent-color: var(--green);
+    flex-shrink: 0;
+  }
+  .check-item.done .item-title,
+  .check-item.done .item-desc { opacity: 0.45; text-decoration: line-through; }
+  .item-title { font-size: 15px; font-weight: 700; display: block; }
+  .item-desc { font-size: 13px; color: var(--muted); display: block; margin-top: 3px; }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-right: 5px;
+    vertical-align: 1px;
+  }
+  .tag-red { background: #FDECEC; color: var(--red); }
+  .tag-green { background: #E7F5EE; color: var(--green); }
+  .tag-gold { background: #FBF4E3; color: #8A610C; }
+  .tag-blue { background: #E8F2F8; color: var(--blue); }
+
+  /* Mission Grid */
+  .mission-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 13.5px;
+  }
+  .mission-table th {
+    background: var(--asphalt);
+    color: var(--chalk);
+    text-align: left;
+    padding: 9px 10px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .mission-table td {
+    padding: 10px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  .mission-table tr:last-child td { border-bottom: none; }
+
+  /* Cue rows */
+  .cue-list {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+  }
+  .cue-row {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 10px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .cue-row:last-child { border-bottom: none; }
+  .sec-badge {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--asphalt);
+    background: #ECEAE3;
+    text-align: center;
+    padding: 3px 0;
+    border-radius: 3px;
+  }
+  .sec-badge.warn { background: #FDECEC; color: var(--red); }
+  .sec-badge.key { background: #E7F5EE; color: var(--green); }
+  .cue-text { font-size: 14px; font-weight: 600; }
+  .cue-sub { display: block; font-size: 12.5px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+
+  /* Alert Strip */
+  .rule-box {
+    background: #14161A;
+    color: var(--chalk);
+    padding: 14px;
+    border-radius: 6px;
+    margin-top: 16px;
+    border-left: 5px solid var(--red);
+  }
+  .rule-box h3 { margin: 0 0 8px; font-size: 15px; color: #FCD34D; }
+  .rule-box ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+  .rule-box li { margin-bottom: 5px; }
+
+  .reset-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .reset-btn {
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<header class="pit-header">
+  <div class="pit-header-top">
+    <h1>GROC 2026 현장 피트 보드</h1>
+    <span class="target-pill num">목표 L 1'08"x / R 1'10"x</span>
+  </div>
+  <div class="mode-tabs">
+    <button class="mode-btn active" data-tab="practice">12월 5일 공식 연습 (L1 / R1)</button>
+    <button class="mode-btn" data-tab="raceday">12월 6일 결선 치트시트</button>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: DEC 5 PRACTICE -->
+  <section id="tab-practice" class="panel active">
+    <div class="track-head">
+      <h2>L트랙 공식 연습 1회 검증</h2>
+      <span class="track-meta">PB 1'10"942</span>
+    </div>
+    <div class="check-list">
+      <label class="check-item">
+        <input type="checkbox" data-key="p_l_start">
+        <span>
+          <span class="item-title"><span class="tag tag-red">M3</span> 소등 확인 후 브레이크 해제 (목표 120-170ms)</span>
+          <span class="item-desc">5번 등 후 0.9초 리듬 준비하되 소등 전 크립 절대 금지 (과거 부정출발 3회 전부 조기 롤링)</span>
+        </span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" data-key="p_l_yoke">
+        <span>
+          <span class="item-title"><span class="tag tag-gold">요크</span> S1 헤어핀 및 S6 고속 전환 파지 감각 체크</span>
+          <span class="item-desc">9시-3시 고정 파지로 손 꼬임 없이 크게 돌려지는지, 팔꿈치와 무릎 간섭 없는지 확인</span>
+        </span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" data-key="p_l_s3">
+        <span>
+          <span class="item-title"><span class="tag tag-green">M2</span> S3 터널 출구 즉시 우측 연석 밀착 (1.00G)</span>
+          <span class="item-desc">바깥으로 밀리면 0.85G 실패, 70도 우조향 유지하면 1.03-1.05G 및 9.5초대 동시 달성</span>
+        </span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" data-key="p_l_startup">
+        <span>
+          <span class="item-title"><span class="tag tag-blue">계측</span> START-UP 실제 작동 구간 및 지속시간 확인</span>
+          <span class="item-desc">0.200초 이하 성공 시 출발 직후 가속감과 1구간 최고속도 변화 체감 기록</span>
+        </span>
+      </label>
+    </div>
+
+    <div class="track-head r">
+      <h2>R트랙 공식 연습 1회 검증</h2>
+      <span class="track-meta">PB 1'12"941</span>
+    </div>
+    <div class="check-list">
+      <label class="check-item">
+        <input type="checkbox" data-key="p_r_start">
+        <span>
+          <span class="item-title"><span class="tag tag-blue">S1</span> 소등 직후 150-220ms 반응으로 0.9초 회복</span>
+          <span class="item-desc">PB 주행(609ms) 대비 출발만 깔끔해도 1구간에서 0.8-0.9초 바로 단축</span>
+        </span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" data-key="p_r_s3">
+        <span>
+          <span class="item-title"><span class="tag tag-green">M2</span> S3 좌 S자 80-90도 빠른 스냅 (1.15G)</span>
+          <span class="item-desc">너무 얕게 직선 컷하면 8.3초여도 1.00G 실패, 과감히 꺾어야 +1.0초 부스터 확보</span>
+        </span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" data-key="p_r_s5">
+        <span>
+          <span class="item-title"><span class="tag tag-red">M3</span> S5 좌측 풀 아웃-인 + 110도 우꺾기 (1.40G)</span>
+          <span class="item-desc">기존 최고 1.39G(R-036)보다 진입폭 좌측 끝까지 벌리고 41km/h 유지한 채 레이트 에이펙스</span>
+        </span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" data-key="p_r_yoke">
+        <span>
+          <span class="item-title"><span class="tag tag-gold">요크</span> S5 110도 이상 우조향 시 손 위치 확인</span>
+          <span class="item-desc">오른손 5-6시 하강 시 요크 핸들 그립 이탈 위험 여부 점검 및 WARM-UP 발동 체감</span>
+        </span>
+      </label>
+    </div>
+
+    <div class="reset-row">
+      <span>체크 상태는 이 브라우저에 자동 저장됩니다.</span>
+      <button class="reset-btn" id="reset-checks">체크 초기화</button>
+    </div>
+  </section>
+
+  <!-- TAB 2: DEC 6 RACEDAY -->
+  <section id="tab-raceday" class="panel">
+    <div class="track-head">
+      <h2>결선 6대 부스터 미션 한눈표</h2>
+      <span class="track-meta">전 미션 해금 목표</span>
+    </div>
+    <table class="mission-table">
+      <thead>
+        <tr>
+          <th>트랙</th>
+          <th>미션</th>
+          <th>달성 조건</th>
+          <th>보상 / 핵심 큐</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">L</td>
+          <td>M1</td>
+          <td class="num">부스터 전 40km/h</td>
+          <td><strong>+2.0s</strong> (평소 43km/h+ 자동)</td>
+        </tr>
+        <tr>
+          <td class="num">L</td>
+          <td>M2</td>
+          <td class="num">S3 횡G 1.00+</td>
+          <td><strong>+1.6s</strong> (터널 출구 우측 연석 밀착)</td>
+        </tr>
+        <tr>
+          <td class="num">L</td>
+          <td>M3</td>
+          <td class="num">반응 0.200s 이하</td>
+          <td><strong>START-UP</strong> (소등 보고 즉시 해제)</td>
+        </tr>
+        <tr>
+          <td class="num">R</td>
+          <td>M1</td>
+          <td class="num">부스터 전 40km/h</td>
+          <td><strong>+2.0s</strong> (평소 40.7km/h+ 자동)</td>
+        </tr>
+        <tr>
+          <td class="num">R</td>
+          <td>M2</td>
+          <td class="num">S3 횡G 1.15+</td>
+          <td><strong>+1.0s</strong> (좌 S자 80-90도 빠른 스냅)</td>
+        </tr>
+        <tr>
+          <td class="num">R</td>
+          <td>M3</td>
+          <td class="num">S5 40km/h + 1.40G</td>
+          <td><strong>WARM-UP</strong> (좌측 풀폭 + 110도 우꺾기)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="track-head">
+      <h2>L트랙 구간별 레이스 큐</h2>
+      <span class="track-meta">S1, S3, S6 요크 주의</span>
+    </div>
+    <div class="cue-list">
+      <div class="cue-row"><span class="sec-badge warn">출발</span><div class="cue-text">5등 후 약 0.9초 준비, 소등 보고 해제<span class="cue-sub">소등 전 브레이크 살짝 풀면 -5ms 부정출발(+10초)</span></div></div>
+      <div class="cue-row"><span class="sec-badge warn">S1-S2</span><div class="cue-text">큰 우헤어핀 벽 여유, 탈출 가속 연결<span class="cue-sub">요크 최대 회전 구간, S1 평균속도가 S2 시간 결정</span></div></div>
+      <div class="cue-row"><span class="sec-badge key">S3</span><div class="cue-text">터널 출구 즉시 우측 안쪽 연석 밀착<span class="cue-sub">70도 조향 유지로 1.00G 확보(+1.6s 부스터)</span></div></div>
+      <div class="cue-row"><span class="sec-badge">S4-S6</span><div class="cue-text">S4 탈출 가속 유지, S6 과도 횡G 억제<span class="cue-sub">부드럽게 43km/h+ 유지한 채 부스터 라인 진입</span></div></div>
+      <div class="cue-row"><span class="sec-badge key">S7-S8</span><div class="cue-text">체크무늬 점화, 최종 좌턴 단일 원호<span class="cue-sub">3.6초 풀 부스터로 터널 끝까지 최고속 유지</span></div></div>
+    </div>
+
+    <div class="track-head r">
+      <h2>R트랙 구간별 레이스 큐</h2>
+      <span class="track-meta">S1, S3, S5 요크 주의</span>
+    </div>
+    <div class="cue-list">
+      <div class="cue-row"><span class="sec-badge">출발-S2</span><div class="cue-text">0.2초대 깔끔한 출발로 0.9초 회복<span class="cue-sub">지연 출발 금지, 1번 터널 전 S자 직선화</span></div></div>
+      <div class="cue-row"><span class="sec-badge key">S3</span><div class="cue-text">터널 후 좌 S자 80-90도 스냅으로 1.15G<span class="cue-sub">0.2초 느려져도 +1.0초 부스터가 0.8초 순이익</span></div></div>
+      <div class="cue-row"><span class="sec-badge">S4</span><div class="cue-text">S3 탈출 가속 이어 S5 직선 최고속 진입<span class="cue-sub">속도 저하 없이 41km/h 진입 준비</span></div></div>
+      <div class="cue-row"><span class="sec-badge warn">S5</span><div class="cue-text">좌측 끝까지 넓게 -> 110도 우꺾기 1.40G<span class="cue-sub">WARM-UP 해금 승부처, 요크 그립 단단히 고정</span></div></div>
+      <div class="cue-row"><span class="sec-badge key">S6-S8</span><div class="cue-text">점화 후 터널 탈출 및 최종 좌코너 풀가속<span class="cue-sub">무접촉 깔끔하게 피니시 라인 통과</span></div></div>
+    </div>
+
+    <div class="rule-box">
+      <h3>결선 당일 규정집 필수 경보</h3>
+      <ul>
+        <li><span class="num">10:20</span> 현장 등록 마감 (지연 시 <span class="num">10:50</span> 이후 절대 불가, 신분증 및 본인 명의 휴대폰)</li>
+        <li>출전 <span class="num">10분 전</span> 패독 미입장 시 즉각 실격</li>
+        <li>개인전 시설물 및 차량 접촉 충돌 시 경미해도 <strong>즉각 실격</strong></li>
+        <li>부정출발 시 랩타임 <strong>+10초</strong> 자동 가산</li>
+        <li>기록 공개 후 <span class="num">10분 이내</span> 부스터 미적용 및 기록 오류 공식 이의신청 가능</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script>
+  const btns = document.querySelectorAll(".mode-btn");
+  const panels = {
+    practice: document.getElementById("tab-practice"),
+    raceday: document.getElementById("tab-raceday"),
+  };
+  btns.forEach(b => b.addEventListener("click", () => {
+    btns.forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    Object.values(panels).forEach(p => p.classList.remove("active"));
+    panels[b.dataset.tab].classList.add("active");
+  }));
+
+  const boxes = document.querySelectorAll("input[type=checkbox][data-key]");
+  boxes.forEach(box => {
+    const key = "groc2026_" + box.dataset.key;
+    if (localStorage.getItem(key) === "1") {
+      box.checked = true;
+      box.closest(".check-item").classList.add("done");
+    }
+    box.addEventListener("change", () => {
+      localStorage.setItem(key, box.checked ? "1" : "0");
+      box.closest(".check-item").classList.toggle("done", box.checked);
+    });
+  });
+
+  document.getElementById("reset-checks").addEventListener("click", () => {
+    boxes.forEach(box => {
+      box.checked = false;
+      localStorage.removeItem("groc2026_" + box.dataset.key);
+      box.closest(".check-item").classList.remove("done");
+    });
+  });
+</script>
+</body>
+</html>
