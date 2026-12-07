@@ -22,6 +22,7 @@ Open the [GROC2026 analysis home page](https://github.hshin.kr/GROC2026/) to bro
 - [December Almanac Dashboard](https://github.hshin.kr/GROC2026/2026-12-05_2026/GROC2026_December_Almanac_Dashboard.html)
 - [Track Line and Bump Dashboard](https://github.hshin.kr/GROC2026/2026-12-05_2046/GROC2026_Track_Line_and_Bump_Dashboard.html)
 - [Satellite Track-Line Atlas](https://github.hshin.kr/GROC2026/2026-12-05_2154/GROC2026_Satellite_Track_Line_Atlas.html)
+- [Mission Acquisition and Track-Order Dashboard](https://github.hshin.kr/GROC2026/2026-12-08_0007/GROC2026_Mission_and_Order_Analysis_Dashboard.html)
 
 GitHub Pages may take a few minutes to publish after an update.
 
@@ -35,6 +36,7 @@ GitHub Pages may take a few minutes to publish after an update.
 | [`2026-12-05_2026/`](2026-12-05_2026/) | December 2025-2026 archive: 122-run ledger, complete report, interactive almanac, charts, and CSV datasets. |
 | [`2026-12-05_2046/`](2026-12-05_2046/) | Racing-line, corner, bump, and surface forensics with track guides, spatial data, maps, visual sheets, and dashboard. |
 | [`2026-12-05_2154/`](2026-12-05_2154/) | Reverse-engineered track walls and record lines, wall-clearance pocket cards, satellite atlas, maps, and CSV datasets. |
+| [`2026-12-08_0007/`](2026-12-08_0007/) | Post-final Dry vs Wet mission acquisition analysis, track-order fairness report, light-theme dashboard, charts, and CSV datasets. |
 
 ## Start Here
 
@@ -44,6 +46,7 @@ GitHub Pages may take a few minutes to publish after an update.
 - [December Complete Report](2026-12-05_2026/GROC2026_December_Complete_Report.md)
 - [Course Record-Line and Surface Report](2026-12-05_2046/GROC2026_Course_Record_Line_and_Surface_Report.md)
 - [Reverse-Engineered Track-Wall and Record-Line Report](2026-12-05_2154/GROC2026_Reverse_Engineered_Track_Wall_and_Record_Line_Report.md)
+- [Mission Acquisition and Track-Order Fairness Report](2026-12-08_0007/GROC2026_Mission_Acquisition_and_Track_Order_Report.md)
 
 Each archive folder also contains a self-contained HTML dashboard or atlas where available. Open the HTML files in a browser to explore interactive charts and track maps.
 

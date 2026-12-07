@@ -189,6 +189,23 @@
       font-weight: 600;
     }
 
+    .report-meta {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .report-time {
+      color: var(--muted);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .report-featured { grid-column: 1 / -1; }
+
     .report h3 {
       margin: 8px 0 5px;
       font-size: 19px;
@@ -237,6 +254,7 @@
       .stat { gap: 6px; }
       .reports { grid-template-columns: 1fr; }
       .report { min-height: 166px; padding: 18px; }
+      .report-featured { grid-column: auto; }
       .section-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
       footer { flex-direction: column; }
     }
@@ -271,7 +289,7 @@
       </section>
 
       <div class="stats" aria-label="아카이브 요약">
-        <div class="stat"><b>6</b><span>분석 리포트 묶음</span></div>
+        <div class="stat"><b>7</b><span>분석 리포트 묶음</span></div>
         <div class="stat"><b>122</b><span>12월 주행 기록</span></div>
         <div class="stat"><b>2</b><span>트랙 방향</span></div>
       </div>
@@ -279,44 +297,71 @@
       <section aria-labelledby="dashboards-heading">
         <div class="section-heading">
           <h2 id="dashboards-heading">대시보드와 트랙 도구</h2>
-          <p>항목을 열어 인터랙티브 분석을 확인하세요.</p>
+          <p>항목을 열어 인터랙티브 분석과 작성 시간을 확인하세요.</p>
         </div>
         <div class="reports">
           <a class="report" href="2026-12-05_0058/GROC2026_Dashboard.html">
-            <span class="report-kind">RACE DAY / STRATEGY</span>
+            <div class="report-meta">
+              <span class="report-kind">RACE DAY / STRATEGY</span>
+              <time class="report-time" datetime="2026-12-05T00:58+09:00">2026.12.05 00:58</time>
+            </div>
             <h3>결선 준비 대시보드</h3>
             <p>레이스데이 분석, 주행 비교, 미션 및 부스터 전략.</p>
             <span class="open-label">대시보드 열기</span>
           </a>
           <a class="report" href="2026-12-05_1426/GROC2026_Dual_Racer_Dashboard.html">
-            <span class="report-kind">RACER COMPARISON</span>
+            <div class="report-meta">
+              <span class="report-kind">RACER COMPARISON</span>
+              <time class="report-time" datetime="2026-12-05T14:26+09:00">2026.12.05 14:26</time>
+            </div>
             <h3>두 선수 비교</h3>
             <p>애월레이서와 투안파파의 주행 특성, 구간별 강점, 전략.</p>
             <span class="open-label">대시보드 열기</span>
           </a>
           <a class="report" href="2026-12-05_2000/GROC2026_Wet_Wind_Dashboard.html">
-            <span class="report-kind">WET / WIND</span>
-            <h3>우천·강풍 분석</h3>
+            <div class="report-meta">
+              <span class="report-kind">WET / WIND</span>
+              <time class="report-time" datetime="2026-12-05T20:00+09:00">2026.12.05 20:00</time>
+            </div>
+            <h3>우천 및 강풍 분석</h3>
             <p>노면과 바람 변화에 따른 기록, 안정성, 결선 전략.</p>
             <span class="open-label">대시보드 열기</span>
           </a>
           <a class="report" href="2026-12-05_2026/GROC2026_December_Almanac_Dashboard.html">
-            <span class="report-kind">DECEMBER ARCHIVE</span>
+            <div class="report-meta">
+              <span class="report-kind">DECEMBER ARCHIVE</span>
+              <time class="report-time" datetime="2026-12-05T20:26+09:00">2026.12.05 20:26</time>
+            </div>
             <h3>12월 주행 연감</h3>
             <p>2025-2026년 122회 주행과 이상 징후를 탐색합니다.</p>
             <span class="open-label">대시보드 열기</span>
           </a>
           <a class="report" href="2026-12-05_2046/GROC2026_Track_Line_and_Bump_Dashboard.html">
-            <span class="report-kind">TRACK / SURFACE</span>
+            <div class="report-meta">
+              <span class="report-kind">TRACK / SURFACE</span>
+              <time class="report-time" datetime="2026-12-05T20:46+09:00">2026.12.05 20:46</time>
+            </div>
             <h3>코스 라인과 노면</h3>
             <p>코너, 요철, 진동과 위성 기반 레코드 라인 분석.</p>
             <span class="open-label">대시보드 열기</span>
           </a>
           <a class="report" href="2026-12-05_2154/GROC2026_Satellite_Track_Line_Atlas.html">
-            <span class="report-kind">TRACK ATLAS</span>
+            <div class="report-meta">
+              <span class="report-kind">TRACK ATLAS</span>
+              <time class="report-time" datetime="2026-12-05T21:54+09:00">2026.12.05 21:54</time>
+            </div>
             <h3>위성 트랙 아틀라스</h3>
             <p>좌우 벽면 거리와 레코드 라인을 지도에서 확인합니다.</p>
             <span class="open-label">아틀라스 열기</span>
+          </a>
+          <a class="report report-featured" href="2026-12-08_0007/GROC2026_Mission_and_Order_Analysis_Dashboard.html">
+            <div class="report-meta">
+              <span class="report-kind">POST-FINAL / MISSION &amp; ORDER</span>
+              <time class="report-time" datetime="2026-12-08T00:07+09:00">2026.12.08 00:07</time>
+            </div>
+            <h3>결선 미션 및 트랙 순서 유불리</h3>
+            <p>1차 마른 노면과 2차 젖은 노면의 미션 획득 변화와 트랙 순서별 유불리를 정량 분석했습니다.</p>
+            <span class="open-label">대시보드 열기</span>
           </a>
         </div>
       </section>
