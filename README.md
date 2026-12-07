@@ -6,7 +6,7 @@ This repository archives telemetry analysis, race strategy, and track-forensics 
 
 ## About the GROC 2026 Championship Final
 
-The GROC (Gravity Racing on Course) Championship Final is the season-ending event for GROC at 9.81 Park in Aewol, Jeju, South Korea. The competition is held on the XL and XR tracks, both of which require a Master driving license. The final takes place during the first week of December each year to close out the season. This archive documents the data analysis and race preparation created for the 2026 GROC Championship Final, held on December 6, 2026.
+The GROC 2026 Championship Final is a season-ending race event held at 9.81 Park in Aewol, Jeju, South Korea. The competition is held on the XL and XR tracks, both of which require a Master driving license. The final takes place during the first week of December each year to close out the season. This archive documents the data analysis and race preparation created for the 2026 final, held on December 6, 2026.
 
 GROC 챔피언십 결승전은 대한민국 제주 애월의 9.81파크에서 열리는 시즌 최종 대회입니다. 경기는 XL과 XR 두 트랙에서 진행되며, 두 트랙 모두 주행에 Master 드라이브 라이선스가 필요합니다. 매년 12월 첫째 주에 시즌을 마무리하는 결승전이 개최됩니다. 이 저장소에는 2026년 12월 6일 열린 GROC 2026 Championship Final을 준비하며 만든 주행 데이터 분석, 레이스 전략, 코스 분석 자료를 담았습니다.
 
