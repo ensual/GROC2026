@@ -63,6 +63,24 @@
 
     main { padding: 62px 0 72px; }
 
+    .ceremony { margin: 0 0 36px; }
+
+    .ceremony img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 2.1 / 1;
+      object-fit: cover;
+      object-position: center 56%;
+      border: 1px solid var(--line);
+    }
+
+    .ceremony figcaption {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: right;
+    }
+
     .intro {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 230px;
@@ -198,6 +216,8 @@
     @media (max-width: 680px) {
       .wrap { width: min(100% - 28px, 520px); }
       main { padding: 40px 0 48px; }
+      .ceremony { margin-bottom: 26px; }
+      .ceremony img { aspect-ratio: 16 / 9; }
       .intro { grid-template-columns: 1fr; gap: 22px; }
       h1 { font-size: 46px; }
       .stats { flex-wrap: wrap; gap: 12px 24px; }
@@ -221,6 +241,11 @@
     </header>
 
     <main>
+      <figure class="ceremony">
+        <img src="assets/IMG_6705.JPG" alt="GROC 2026 Championship Final 시상식에서 입상자들이 트로피와 상패를 들고 단상에 선 모습">
+        <figcaption>2026년 12월 6일 GROC 2026 Championship Final 시상식</figcaption>
+      </figure>
+
       <section class="intro" aria-labelledby="page-title">
         <div>
           <h1 id="page-title">GROC 2026<br>분석 아카이브</h1>

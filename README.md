@@ -41,6 +41,6 @@ Each archive folder also contains a self-contained HTML dashboard or atlas where
 
 ## Scope
 
-This repository contains the contents of the project's `outputs/` folder, organized by analysis run, plus this README. It includes reports, generated charts and maps, CSV datasets, visual audit sheets, dashboards, and edited comparison clips. It does not include the source workspace, raw race-video archive, analysis scripts, credentials, or private configuration files.
+This repository contains the project's `outputs/` deliverables, this README, and the championship ceremony photo shown on the Pages home page. It includes reports, generated charts and maps, CSV datasets, visual audit sheets, dashboards, and edited comparison clips. It does not include the source workspace, raw race-video archive, analysis scripts, credentials, or private configuration files.
 
 The reports combine quantitative telemetry with video-based observations and describe analysis-derived recommendations, not official event rules or results. Interpretations and estimated racing lines are specific to the recorded conditions and track imagery.
