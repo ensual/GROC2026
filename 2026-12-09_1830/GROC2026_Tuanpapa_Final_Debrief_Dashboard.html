@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GROC 2026 결승전 투안파파 디브리핑 | 종합 22위 (2'26"993) 및 Top 4 복구 전략</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --ink: #0f172a;
+      --muted: #475569;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --coral: #dc2626;
+      --coral-soft: #fef2f2;
+      --coral-border: #fecaca;
+      --amber: #d97706;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header.hero {
+      background: linear-gradient(135deg, #ffffff 0%, #fff7ed 100%);
+      border: 1px solid #fed7aa;
+      border-radius: 18px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .badge.post {
+      background: #c2410c;
+      color: #ffffff;
+      border-color: #c2410c;
+    }
+    .badge.pb {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .kpi .k-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .kpi .k-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .kpi .k-val.teal { color: var(--teal); }
+    .kpi .k-val.coral { color: var(--coral); }
+    .kpi .k-val.blue { color: var(--blue); }
+    .kpi .k-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    nav.tabs button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    nav.tabs button:hover {
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+    nav.tabs button.active {
+      background: #c2410c;
+      color: #ffffff;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      color: var(--ink);
+    }
+    .card p.lead {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .chart-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+      cursor: zoom-in;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .chart-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
+    }
+    .chart-box img {
+      width: 100%;
+      display: block;
+    }
+    .chart-cap {
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: #ffffff;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    tr.highlight {
+      background: #fff7ed;
+      font-weight: 700;
+    }
+    tr.good {
+      background: var(--teal-soft);
+      font-weight: 700;
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .pill.str { background: var(--teal-soft); color: var(--teal); border: 1px solid var(--teal-border); }
+    .pill.wk { background: var(--coral-soft); color: var(--coral); border: 1px solid var(--coral-border); }
+
+    .link-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: #c2410c;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+    .btn-link:hover {
+      background: #ffedd5;
+    }
+
+    .sw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px;
+    }
+    .sw-item {
+      border-radius: 12px;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+    .sw-item.str { border-left: 4px solid var(--teal); }
+    .sw-item.wk { border-left: 4px solid var(--coral); }
+    .sw-item h3 { margin: 6px 0 8px; font-size: 15.5px; }
+    .sw-item .meta { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .sw-item .act { font-size: 13px; color: var(--ink); font-weight: 600; background: var(--surface-alt); padding: 8px 10px; border-radius: 8px; }
+
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    #lightbox .close-hint {
+      position: fixed;
+      top: 16px;
+      right: 22px;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.7);
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge post">GROC 2026 투안파파 결승 디브리핑</span>
+        <span class="badge pb">1차 R 생애 최고기록 1'12"135 (#9)</span>
+        <span class="badge">작성시각: 2026-12-09 18:30 KST</span>
+        <span class="badge">트랙 순서: R-&gt;L (종합 22위 / 49명)</span>
+      </div>
+      <h1>투안파파 GROC 2026 결승전 주행 디브리핑</h1>
+      <p class="subtitle">
+        1차 마른 R에서 생애 최고기록(1'12"135, 우승자 대비 +0.251초)을 세우고도 2차 젖은 L(1'14"858)에서 겪은
+        S1 초반 손실과 S3(-0.03G) 미션 탈락의 실제 영상 원인을 규명하고, Top 4 복구 및 2'23"대 로드맵을 제시합니다.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="k-label">결승 종합 기록 및 순위</div>
+          <div class="k-val">2'26"993 (#22)</div>
+          <div class="k-sub">우승자 애월레이서 대비 +3.976초 (R-&gt;L 순서)</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">1차 마른 R트랙 (대등 페이스)</div>
+          <div class="k-val teal">1'12"135 (#9)</div>
+          <div class="k-sub">개인 역대 R 최고 (-0.504s), 73ms 반응, S8 우승자 역전</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">2차 젖은 L트랙 (이중 타격)</div>
+          <div class="k-val coral">1'14"858 (#22)</div>
+          <div class="k-sub">S1 +1.754s(47%) + S7-S8 2000ms 손실 +1.364s(37%)</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">S1+S3 방어 시 가상 순위</div>
+          <div class="k-val blue">4위 / 49명</div>
+          <div class="k-sub">2'24"101 (12-05 PB 재현) 내지 2'24"243</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">차기 시즌 회복 잠재력</div>
+          <div class="k-val teal">-3.50초</div>
+          <div class="k-sub">4대 과제 보완 시 2'23"493 (포디움 경쟁권)</div>
+        </div>
+      </div>
+      <div class="link-bar">
+        <a class="btn-link" href="GROC2026_Tuanpapa_Final_Debrief_Report.md">전체 Markdown 보고서</a>
+        <a class="btn-link" href="comparisons/01_Tuan_Final_R_72135_vs_Aewol_Final_R_71884.mp4">1차 R vs 애월 동기화 MP4</a>
+        <a class="btn-link" href="comparisons/02_Tuan_Final_L_74858_vs_Aewol_Final_L_71133.mp4">2차 L vs 애월 동기화 MP4</a>
+        <a class="btn-link" href="comparisons/03_Tuan_Final_L_74858_vs_Dec05_Wet_L_71966.mp4">2차 L vs 본인 PB 동기화 MP4</a>
+        <a class="btn-link" href="data/tuanpapa_vs_aewol_and_field_sectors.csv">구간 비교 CSV</a>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="active" data-tab="tab-overview">1. 종합 성적 및 가상 순위</button>
+      <button data-tab="tab-video">2. 영상 포렌식 및 S1 정밀 분석</button>
+      <button data-tab="tab-sectors">3. 마른 R 호조 vs 젖은 L 이중 타격</button>
+      <button data-tab="tab-feedback">4. 전략 성적표 및 맞춤 피드백</button>
+    </nav>
+
+    <!-- TAB 1 -->
+    <section id="tab-overview" class="panel active">
+      <div class="card">
+        <h2>결승 49명 분포와 젖은 L 손실 요인 복구 시 가상 순위</h2>
+        <p class="lead">
+          1차 마른 R에서는 상위 9위(우승자와 +0.251초)로 출발했으나, 2차 젖은 L의 S1과 S3 부스트 탈락만 없었어도 종합 4위(2'24"101 내지 2'24"243)에 도달하는 주행이었습니다.
+        </p>
+        <div class="chart-box" data-zoom="charts/01_tuanpapa_final_rank_and_counterfactual_bridge.png">
+          <img src="charts/01_tuanpapa_final_rank_and_counterfactual_bridge.png" alt="종합 22위 및 가상 순위 복원" />
+          <div class="chart-cap"><span>차트 01. 결승 49명 1차 vs 2차 분포 및 가상 순위 시뮬레이션</span><span>클릭하여 확대</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>시나리오별 기록 및 순위 변화 요약</h2>
+        <div class="table-wrap">
+          <table id="cf-table">
+            <thead>
+              <tr>
+                <th>시나리오</th>
+                <th>합산 기록</th>
+                <th>단축 폭</th>
+                <th>49명 중 예상 순위</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="tab-video" class="panel">
+      <div class="card">
+        <h2>영상 CV 조향 과부하 및 랜드마크 구간 손실 분해</h2>
+        <p class="lead">
+          결승 젖은 L 조향 작업량이 93.24(애월 47.0의 1.98배, 본인 12-05 대비 +23%)로 급증했고, S1(피트 출구) 및 S7-S8(부스트 종료) 구간에서 집중 손실이 발생했습니다.
+        </p>
+        <div class="chart-box" data-zoom="charts/04_cv_video_forensics_tuanpapa_final_vs_practice_and_aewol.png">
+          <img src="charts/04_cv_video_forensics_tuanpapa_final_vs_practice_and_aewol.png" alt="CV 조향 및 랜드마크 비교" />
+          <div class="chart-cap"><span>차트 04. 결승 조향 효율 과부하 및 랜드마크 구간 격차</span><span>클릭하여 확대</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>결승 1차/2차 전구간 키프레임 및 S1(0.0-23.5s) 연속 포렌식 시트</h2>
+        <p class="lead">
+          세 번째 시트(+6.0s 패널 부근, t=+5.0s에서 +7.5s)에서 젖은 피트 반사광 구간을 지나며 오른손을 요크 우측 그립에서 떼는 장면과 초반 가속 둔화가 직접 확인됩니다.
+        </p>
+        <div class="grid-3">
+          <div class="chart-box" data-zoom="visual_audit/01_Tuan_Final_R_Dry_1228_72135_keyframes.png">
+            <img src="visual_audit/01_Tuan_Final_R_Dry_1228_72135_keyframes.png" alt="1차 Dry R 키프레임" />
+            <div class="chart-cap"><span>1차 Dry R (1'12"135, 개인 R PB)</span><span>확대</span></div>
+          </div>
+          <div class="chart-box" data-zoom="visual_audit/02_Tuan_Final_L_Wet_1518_74858_keyframes.png">
+            <img src="visual_audit/02_Tuan_Final_L_Wet_1518_74858_keyframes.png" alt="2차 Wet L 키프레임" />
+            <div class="chart-cap"><span>2차 Wet L (1'14"858, S3 0.97G)</span><span>확대</span></div>
+          </div>
+          <div class="chart-box" data-zoom="visual_audit/03_Tuan_Final_L_S1_Forensic_Sequence.png">
+            <img src="visual_audit/03_Tuan_Final_L_S1_Forensic_Sequence.png" alt="2차 Wet L S1 정밀 시퀀스" />
+            <div class="chart-cap"><span>Wet L S1 (0.0-23.5s) 정밀 시퀀스</span><span>확대</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>우승자 애월레이서 및 본인 12-05 PB 대비 출발(t0) 동기화 비교</h2>
+        <div class="grid-3">
+          <div class="chart-box" data-zoom="comparisons/01_Tuan_Final_R_72135_vs_Aewol_Final_R_71884_keyframes.png">
+            <img src="comparisons/01_Tuan_Final_R_72135_vs_Aewol_Final_R_71884_keyframes.png" alt="Dry R vs 애월" />
+            <div class="chart-cap"><span>1차 Dry R vs 애월 (+0.251s)</span><span>확대</span></div>
+          </div>
+          <div class="chart-box" data-zoom="comparisons/02_Tuan_Final_L_74858_vs_Aewol_Final_L_71133_keyframes.png">
+            <img src="comparisons/02_Tuan_Final_L_74858_vs_Aewol_Final_L_71133_keyframes.png" alt="Wet L vs 애월" />
+            <div class="chart-cap"><span>2차 Wet L vs 애월 (+3.725s)</span><span>확대</span></div>
+          </div>
+          <div class="chart-box" data-zoom="comparisons/03_Tuan_Final_L_74858_vs_Dec05_Wet_L_71966_keyframes.png">
+            <img src="comparisons/03_Tuan_Final_L_74858_vs_Dec05_Wet_L_71966_keyframes.png" alt="Wet L vs 본인 12-05 PB" />
+            <div class="chart-cap"><span>2차 Wet L vs 본인 12-05 PB (+2.892s)</span><span>확대</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section id="tab-sectors" class="panel">
+      <div class="card">
+        <h2>1차 마른 R(72.135초, 9위): 우승자와 대등했던 구간 페이스</h2>
+        <p class="lead">출발 반응(73ms vs 123ms)과 S8(5.572s vs 5.591s)에서 우승자를 앞섰고, S5 1.31G로 WARM-UP(1.40G)에 -0.09G만 모자랐습니다.</p>
+        <div class="chart-box" data-zoom="charts/02_dry_R_parity_vs_champion_and_pb_breakthrough.png">
+          <img src="charts/02_dry_R_parity_vs_champion_and_pb_breakthrough.png" alt="Dry R 우승자 대등 페이스 및 WARM-UP" />
+          <div class="chart-cap"><span>차트 02. 마른 R 우승자 대비 격차 및 S5 WARM-UP 분포</span><span>클릭하여 확대</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2차 젖은 L(74.858초, 22위): S1(47%)과 S3 0.97G 부스트 강등(37%) 이중 타격</h2>
+        <p class="lead">S2-S6 5개 구간 순수 코너링은 우승자 대비 단 +0.607초로 최상위권이었으나, S1 초반 손실과 S3 -0.03G 미달이 겹치며 전체 격차의 83.7%를 허용했습니다.</p>
+        <div class="chart-box" data-zoom="charts/03_wet_L_gap_decomposition_and_s1_s3_double_hit.png">
+          <img src="charts/03_wet_L_gap_decomposition_and_s1_s3_double_hit.png" alt="Wet L 격차 분해 및 S3 미션 탈락" />
+          <div class="chart-cap"><span>차트 03. 젖은 L 구간별 손실 구조 및 15:00 이후 S3 분포</span><span>클릭하여 확대</span></div>
+        </div>
+        <div class="table-wrap" style="margin-top:16px;">
+          <table id="sec-table">
+            <thead>
+              <tr>
+                <th>차수/트랙</th>
+                <th>구간</th>
+                <th>투안파파</th>
+                <th>순위</th>
+                <th>애월레이서</th>
+                <th>격차</th>
+                <th>중앙값 대비</th>
+                <th>투안 최고속</th>
+                <th>투안 횡G</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4 -->
+    <section id="tab-feedback" class="panel">
+      <div class="card">
+        <h2>사전 전략(12-05 플레이북 및 우천 전략) 대비 결승 실행 성적표</h2>
+        <p class="lead">Dry R 반응(98점), R 코너링(95점), 젖은 L 중후반 회복력(86점)은 훌륭했으나 Wet L S1(38점) 및 S3 1.00G 방어(52점)가 결정적 패인이었습니다.</p>
+        <div class="chart-box" data-zoom="charts/05_pre_final_strategy_scorecard_tuanpapa.png">
+          <img src="charts/05_pre_final_strategy_scorecard_tuanpapa.png" alt="사전 전략 대비 실행 성적표" />
+          <div class="chart-cap"><span>차트 05. 사전 전략 대비 결승 실행 성적표</span><span>클릭하여 확대</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>차기 포디움(2'23"493) 복귀를 위한 4대 단축 로드맵 (총 -3.50초)</h2>
+        <div class="chart-box" data-zoom="charts/06_tuanpapa_top5_recovery_roadmap.png">
+          <img src="charts/06_tuanpapa_top5_recovery_roadmap.png" alt="차기 포디움 복귀 로드맵" />
+          <div class="chart-cap"><span>차트 06. S1/S3 복구 및 WARM-UP/조향 정제 -3.50초 로드맵</span><span>클릭하여 확대</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>투안파파 맞춤형 피드백: 유지할 강점 4가지 vs 보완할 취약점 4가지</h2>
+        <div class="sw-grid" id="sw-grid"></div>
+      </div>
+    </section>
+
+    <footer>
+      GROC 2026 결승전 투안파파 디브리핑 대시보드 | 작성시각: 2026-12-09 18:30 KST | 출처: 투안파파 결승 2회 POV 영상 및 GROC 2026 결승 49명 텔레메트리
+    </footer>
+  </div>
+
+  <div id="lightbox">
+    <div class="close-hint">닫기 (ESC 또는 클릭)</div>
+    <img id="lightbox-img" src="" alt="확대 보기" />
+  </div>
+
+  <script>
+    const DATA = {"tuanpapa": {"rank": 22, "racer_name": "투안파파", "order": "R->L", "total_ms": 146993.0, "r1_track": "R", "r1_ms": 72135.0, "r1_time_str": "2026-12-06 12:28 +09:00", "r1_rx_ms": 73.0, "r1_boost_ms": 3000.0, "r1_missions": "M1:O(42.13km/h) | M2:O(S3 1.19G/1.15) | M3(WARM-UP):X(S5 41.04km/h, 1.31G)", "r1_m3_g": 1.31, "r1_m3_ok": false, "r2_track": "L", "r2_ms": 74858.0, "r2_time_str": "2026-12-06 15:18 +09:00", "r2_rx_ms": 336.0, "r2_boost_ms": 2000.0, "r2_missions": "M1:O(43.98km/h) | M2:X(S3 0.97G/1.00) | M3(START-UP):X(336ms)", "r2_m2_g": 0.97, "r2_m3_ok": false}, "aewol": {"rank": 1, "racer_name": "애월레이서", "order": "R->L", "total_ms": 143017.0, "r1_track": "R", "r1_ms": 71884.0, "r1_time_str": "2026-12-06 12:25 +09:00", "r1_rx_ms": 123.0, "r1_boost_ms": 3000.0, "r1_missions": "M1:O(43.76km/h) | M2:O(S3 1.28G/1.15) | M3(WARM-UP):X(S5 41.70km/h, 1.32G)", "r1_m3_g": 1.32, "r1_m3_ok": false, "r2_track": "L", "r2_ms": 71133.0, "r2_time_str": "2026-12-06 15:26 +09:00", "r2_rx_ms": 83.0, "r2_boost_ms": 3600.0, "r2_missions": "M1:O(44.95km/h) | M2:O(S3 1.04G/1.00) | M3(START-UP):O(83ms)", "r2_m2_g": 1.04, "r2_m3_ok": true}, "best_r_all": {"run_uid": "tuanpapa:2026:tuanpapa-20261206T1228-R-72135", "lap_time_ms": 72135}, "best_l_all": {"run_uid": "tuanpapa:2026:tuanpapa-20260616T0931-L-022", "lap_time_ms": 70828}, "sector_comparisons": [{"run_order": 1, "track": "R", "sector": 1, "tuan_s": 21.61, "tuan_rank": 4, "n_valid": 23, "aewol_s": 21.585, "delta_vs_aewol_s": 0.025, "field_median_s": 21.893, "delta_vs_median_s": -0.283, "best_s": 21.568, "best_racer": "김쨔니", "tuan_vtop": 35.73, "aewol_vtop": 36.5, "tuan_g": 0.98, "aewol_g": 1.11}, {"run_order": 1, "track": "R", "sector": 2, "tuan_s": 6.042, "tuan_rank": 7, "n_valid": 22, "aewol_s": null, "delta_vs_aewol_s": null, "field_median_s": 6.061, "delta_vs_median_s": -0.019, "best_s": 5.96, "best_racer": "제주산수소", "tuan_vtop": 41.11, "aewol_vtop": 41.99, "tuan_g": 1.02, "aewol_g": 1.05}, {"run_order": 1, "track": "R", "sector": 3, "tuan_s": 8.611, "tuan_rank": 19, "n_valid": 21, "aewol_s": null, "delta_vs_aewol_s": null, "field_median_s": 8.494, "delta_vs_median_s": 0.117, "best_s": 8.176, "best_racer": "Zaksal", "tuan_vtop": 42.13, "aewol_vtop": 43.76, "tuan_g": 1.19, "aewol_g": 1.28}, {"run_order": 1, "track": "R", "sector": 4, "tuan_s": 8.145, "tuan_rank": 9, "n_valid": 23, "aewol_s": 8.116, "delta_vs_aewol_s": 0.029, "field_median_s": 8.188, "delta_vs_median_s": -0.043, "best_s": 7.988, "best_racer": "종익이가1등가져감", "tuan_vtop": 40.78, "aewol_vtop": 41.32, "tuan_g": 1.03, "aewol_g": 1.05}, {"run_order": 1, "track": "R", "sector": 5, "tuan_s": 7.624, "tuan_rank": 6, "n_valid": 23, "aewol_s": 7.614, "delta_vs_aewol_s": 0.01, "field_median_s": 7.703, "delta_vs_median_s": -0.079, "best_s": 7.503, "best_racer": "코너윅", "tuan_vtop": 41.04, "aewol_vtop": 41.7, "tuan_g": 1.31, "aewol_g": 1.32}, {"run_order": 1, "track": "R", "sector": 6, "tuan_s": 8.599, "tuan_rank": 9, "n_valid": 22, "aewol_s": null, "delta_vs_aewol_s": null, "field_median_s": 8.633, "delta_vs_median_s": -0.034, "best_s": 8.403, "best_racer": "코너윅", "tuan_vtop": 40.34, "aewol_vtop": 41.12, "tuan_g": 0.85, "aewol_g": 0.98}, {"run_order": 1, "track": "R", "sector": 7, "tuan_s": 5.932, "tuan_rank": 6, "n_valid": 22, "aewol_s": null, "delta_vs_aewol_s": null, "field_median_s": 6.026, "delta_vs_median_s": -0.093, "best_s": 5.529, "best_racer": "종익이1등뺏고싶다", "tuan_vtop": 54.34, "aewol_vtop": 54.72, "tuan_g": 0.22, "aewol_g": 1.24}, {"run_order": 1, "track": "R", "sector": 8, "tuan_s": 5.572, "tuan_rank": 7, "n_valid": 23, "aewol_s": 5.591, "delta_vs_aewol_s": -0.019, "field_median_s": 5.62, "delta_vs_median_s": -0.048, "best_s": 5.277, "best_racer": "종익이1등뺏고싶다", "tuan_vtop": 54.63, "aewol_vtop": 54.89, "tuan_g": 0.92, "aewol_g": 0.95}, {"run_order": 2, "track": "L", "sector": 1, "tuan_s": 23.668, "tuan_rank": 18, "n_valid": 21, "aewol_s": 21.914, "delta_vs_aewol_s": 1.754, "field_median_s": 22.372, "delta_vs_median_s": 1.296, "best_s": 21.337, "best_racer": "종익이가1등가져감", "tuan_vtop": 35.75, "aewol_vtop": 36.23, "tuan_g": 1.05, "aewol_g": 0.85}, {"run_order": 2, "track": "L", "sector": 2, "tuan_s": 5.493, "tuan_rank": 7, "n_valid": 21, "aewol_s": 5.391, "delta_vs_aewol_s": 0.102, "field_median_s": 5.604, "delta_vs_median_s": -0.111, "best_s": 5.355, "best_racer": "안총님", "tuan_vtop": 41.02, "aewol_vtop": 42.24, "tuan_g": 1.1, "aewol_g": 1.07}, {"run_order": 2, "track": "L", "sector": 3, "tuan_s": 9.696, "tuan_rank": 14, "n_valid": 21, "aewol_s": 9.481, "delta_vs_aewol_s": 0.215, "field_median_s": 9.607, "delta_vs_median_s": 0.089, "best_s": 9.11, "best_racer": "원티드모터스포츠", "tuan_vtop": 40.53, "aewol_vtop": 41.98, "tuan_g": 0.97, "aewol_g": 1.04}, {"run_order": 2, "track": "L", "sector": 4, "tuan_s": 6.677, "tuan_rank": 8, "n_valid": 21, "aewol_s": 6.545, "delta_vs_aewol_s": 0.132, "field_median_s": 6.698, "delta_vs_median_s": -0.021, "best_s": 6.518, "best_racer": "Zaksal", "tuan_vtop": 39.33, "aewol_vtop": 40.58, "tuan_g": 1.05, "aewol_g": 1.18}, {"run_order": 2, "track": "L", "sector": 5, "tuan_s": 8.606, "tuan_rank": 6, "n_valid": 21, "aewol_s": 8.466, "delta_vs_aewol_s": 0.14, "field_median_s": 8.702, "delta_vs_median_s": -0.096, "best_s": 8.466, "best_racer": "애월레이서", "tuan_vtop": 41.15, "aewol_vtop": 41.83, "tuan_g": 0.87, "aewol_g": 0.99}, {"run_order": 2, "track": "L", "sector": 6, "tuan_s": 7.23, "tuan_rank": 6, "n_valid": 21, "aewol_s": 7.212, "delta_vs_aewol_s": 0.018, "field_median_s": 7.293, "delta_vs_median_s": -0.063, "best_s": 7.076, "best_racer": "원티드모터스포츠", "tuan_vtop": 43.98, "aewol_vtop": 44.95, "tuan_g": 1.27, "aewol_g": 1.27}, {"run_order": 2, "track": "L", "sector": 7, "tuan_s": 6.319, "tuan_rank": 9, "n_valid": 21, "aewol_s": 5.754, "delta_vs_aewol_s": 0.565, "field_median_s": 6.373, "delta_vs_median_s": -0.054, "best_s": 5.705, "best_racer": "nanpa", "tuan_vtop": 48.76, "aewol_vtop": 56.74, "tuan_g": 0.23, "aewol_g": 0.32}, {"run_order": 2, "track": "L", "sector": 8, "tuan_s": 7.169, "tuan_rank": 11, "n_valid": 21, "aewol_s": 6.37, "delta_vs_aewol_s": 0.799, "field_median_s": 7.169, "delta_vs_median_s": 0.0, "best_s": 6.299, "best_racer": "원티드모터스포츠", "tuan_vtop": 48.72, "aewol_vtop": 56.53, "tuan_g": 0.64, "aewol_g": 0.76}], "counterfactuals": [{"name": "실제 결승 기록 (R->L)", "total_ms": 146993.0, "rank": 22, "delta_ms": 0.0}, {"name": "가상 1: Wet L S1 정상화 (-1.75s)", "total_ms": 145243.0, "rank": 12, "delta_ms": -1750.0}, {"name": "가상 2: Wet L S1 + S3 3000ms 복구 (-2.75s)", "total_ms": 144243.0, "rank": 4, "delta_ms": -2750.0}, {"name": "가상 3: 본인 12-05 Wet L PB 재현 (71.966s)", "total_ms": 144101.0, "rank": 4, "delta_ms": -2892.0}, {"name": "차기 목표: 4대 과제 개선 (-3.50s)", "total_ms": 143493.0, "rank": 2, "delta_ms": -3500.0}], "wet_L_gap_decomposition": {"total_gap_s": 3.725, "s1_reaction_s": 0.253, "s1_ontrack_s": 1.501, "s1_total_s": 1.754, "s2_to_s6_s": 0.607, "s7_s8_boost_s": 1.364}, "cv_metrics": {"tuanpapa:2026:tuanpapa-20261206T1228-R-72135": {"racer_id": "tuanpapa", "track": "R", "started_at": "2026-12-06T12:28:00+09:00", "lap_time_ms": 72135, "reaction_ms": 73, "boost_earned_ms": 3000, "t0_video_s": 5.04, "lights_out_s": 4.967, "tunnel1_lap_s": [27.06, 29.36], "tunnel2_lap_s": [63.66, 64.86], "boost_on_before_finish_s": 11.486, "boost_audio_dur_s": 4.087, "outdoor_sharpness_median": 1167.81, "outdoor_luma_median": 108.22, "total_steering_work": 92.785, "mean_steering_jitter_hz": 3.548, "max_sector_lock_swing": 25.713, "audio_impact_spike_count": 1, "audio_impact_max_z": 6.42, "audio": {"rms_db_med": -17.2, "wind_20_250hz_db_med": 46.22, "thump_45_160hz_db_med": 45.06, "rattle_180_650hz_db_med": 41.68, "boost_900_3500hz_db_med": 28.32, "spray_2_7khz_db_med": 18.48}}, "tuanpapa:2026:tuanpapa-20261206T1518-L-74858": {"racer_id": "tuanpapa", "track": "L", "started_at": "2026-12-06T15:18:00+09:00", "lap_time_ms": 74858, "reaction_ms": 336, "boost_earned_ms": 2000, "t0_video_s": 5.336, "lights_out_s": 5.0, "tunnel1_lap_s": [27.664, 30.564], "tunnel2_lap_s": [63.964, 65.264], "boost_on_before_finish_s": 14.412, "boost_audio_dur_s": 2.322, "outdoor_sharpness_median": 1627.39, "outdoor_luma_median": 90.3, "total_steering_work": 93.236, "mean_steering_jitter_hz": 4.035, "max_sector_lock_swing": 30.26, "audio_impact_spike_count": 0, "audio_impact_max_z": 0.0, "audio": {"rms_db_med": -16.69, "wind_20_250hz_db_med": 46.87, "thump_45_160hz_db_med": 44.41, "rattle_180_650hz_db_med": 43.95, "boost_900_3500hz_db_med": 22.57, "spray_2_7khz_db_med": 12.93}}, "tuanpapa:2026:tuanpapa-20261205T0907-R-73380": {"racer_id": "tuanpapa", "track": "R", "started_at": "2026-12-05T09:07:00+09:00", "lap_time_ms": 73380, "reaction_ms": 147, "boost_earned_ms": 3000, "t0_video_s": 5.114, "lights_out_s": 4.967, "tunnel1_lap_s": [27.786, 29.486], "tunnel2_lap_s": [64.686, 65.586], "boost_on_before_finish_s": 13.641, "boost_audio_dur_s": 6.571, "outdoor_sharpness_median": 1194.06, "outdoor_luma_median": 98.97, "total_steering_work": 72.016, "mean_steering_jitter_hz": 3.18, "max_sector_lock_swing": 3.29, "audio_impact_spike_count": 1, "audio_impact_max_z": 3.53, "audio": {"rms_db_med": -18.72, "wind_20_250hz_db_med": 45.85, "thump_45_160hz_db_med": 44.23, "rattle_180_650hz_db_med": 37.92, "boost_900_3500hz_db_med": 24.97, "spray_2_7khz_db_med": 14.75}}, "tuanpapa:2026:tuanpapa-20261205T0859-L-71966": {"racer_id": "tuanpapa", "track": "L", "started_at": "2026-12-05T08:59:00+09:00", "lap_time_ms": 71966, "reaction_ms": 227, "boost_earned_ms": 3600, "t0_video_s": 5.327, "lights_out_s": 5.1, "tunnel1_lap_s": [26.473, 27.973], "tunnel2_lap_s": [62.073, 63.073], "boost_on_before_finish_s": 12.858, "boost_audio_dur_s": 3.646, "outdoor_sharpness_median": 1357.94, "outdoor_luma_median": 90.09, "total_steering_work": 75.643, "mean_steering_jitter_hz": 2.89, "max_sector_lock_swing": 8.359, "audio_impact_spike_count": 1, "audio_impact_max_z": 4.21, "audio": {"rms_db_med": -16.69, "wind_20_250hz_db_med": 47.74, "thump_45_160hz_db_med": 46.42, "rattle_180_650hz_db_med": 40.21, "boost_900_3500hz_db_med": 24.74, "spray_2_7khz_db_med": 17.68}}, "aewol-racer:2026:aewol-racer-20261206T1225-R-71884": {"racer_id": "aewol-racer", "track": "R", "started_at": "2026-12-06T12:25:00+09:00", "lap_time_ms": 71884, "reaction_ms": 123, "boost_earned_ms": 3000, "t0_video_s": 5.09, "lights_out_s": 4.967, "tunnel1_lap_s": [27.11, 29.01], "tunnel2_lap_s": [63.61, 64.61], "boost_on_before_finish_s": 10.936, "boost_audio_dur_s": 2.485, "outdoor_sharpness_median": 2264.93, "outdoor_luma_median": 116.09, "total_steering_work": 13.34, "mean_steering_jitter_hz": 4.957, "max_sector_lock_swing": 4.848, "audio_impact_spike_count": 0, "audio_impact_max_z": 0.0, "audio": {"rms_db_med": -16.94, "wind_20_250hz_db_med": 46.51, "thump_45_160hz_db_med": 44.59, "rattle_180_650hz_db_med": 43.53, "boost_900_3500hz_db_med": 26.29, "spray_2_7khz_db_med": 16.94}}, "aewol-racer:2026:aewol-racer-20261206T1526-L-71133": {"racer_id": "aewol-racer", "track": "L", "started_at": "2026-12-06T15:26:00+09:00", "lap_time_ms": 71133, "reaction_ms": 83, "boost_earned_ms": 3600, "t0_video_s": 4.983, "lights_out_s": 4.9, "tunnel1_lap_s": [26.417, 28.617], "tunnel2_lap_s": [62.017, 63.017], "boost_on_before_finish_s": 12.261, "boost_audio_dur_s": 3.344, "outdoor_sharpness_median": 2916.64, "outdoor_luma_median": 114.95, "total_steering_work": 46.985, "mean_steering_jitter_hz": 4.269, "max_sector_lock_swing": 7.267, "audio_impact_spike_count": 0, "audio_impact_max_z": 0.0, "audio": {"rms_db_med": -17.91, "wind_20_250hz_db_med": 45.81, "thump_45_160hz_db_med": 44.08, "rattle_180_650hz_db_med": 41.62, "boost_900_3500hz_db_med": 26.77, "spray_2_7khz_db_med": 18.61}}}, "strengths_weaknesses": [{"category": "강점", "item": "마른 노면 R트랙 생애 최고기록 경신 및 우승자 대등 페이스", "metric_evidence": "Dry R 72.135s (개인 R 역대 PB, 기존 72.639s 대비 -0.504s), 우승자 대비 단 +0.251s", "root_cause_and_impact": "S1(+0.025s), S4(+0.029s), S5(+0.010s) 대등 및 S8(5.572s) 우승자 역전(-0.019s)", "action_plan": "마른 R 코너 브레이킹-탈출 일관성 유지"}, {"category": "강점", "item": "극저지연 출발 반응 및 무결점 스타트 안정성(R트랙)", "metric_evidence": "Dry R 반응 73ms (애월 123ms 대비 -50ms 우세), 전 주행 DNF 및 부정출발 0건", "root_cause_and_impact": "R트랙 초반 에이프런 가속에서 최상위권과 어깨를 나란히 한 출발 역량", "action_plan": "70-120ms 반응 윈도우의 L트랙 이식"}, {"category": "강점", "item": "젖은 L 중후반(S2, S4, S5, S6) 순수 코너링 페이스 유지", "metric_evidence": "S2-S6 5개 구간 합산 우승자 대비 단 +0.607s (S6 최고속 43.98 km/h, +0.018s 대등)", "root_cause_and_impact": "S1 대형 손실 이후에도 멘탈 붕괴 없이 중후반 코너에서 즉시 최상위 페이스 복원", "action_plan": "S2-S6 리듬과 브레이킹 포인트 신뢰 유지"}, {"category": "강점", "item": "R트랙 최종 코너 S8 탈출 완성도", "metric_evidence": "Dry R S8 5.572s (애월 5.591s 대비 -0.019s 우세), 인코스 연석 정밀 밀착", "root_cause_and_impact": "마지막 코너 탈출에서 우승자보다 빠른 피니시 라인 스퍼트 입증", "action_plan": "S8 조기 턴인 루틴 표준화"}, {"category": "취약점", "item": "1순위: 젖은 L S1(피트 출구-L-C1) 초반 손실 및 오른손 그립 이탈", "metric_evidence": "Wet L S1 23.668s (애월 21.914s 대비 +1.754s, 336ms 반응 포함 47.1% 손실 비중)", "root_cause_and_impact": "연속 프레임 확인: t=+5.0s부터 +7.5s 젖은 피트 반사광 구간에서 오른손이 요크 우측 그립을 이탈하며 가속 둔화 및 S1 39.15 조향 과부하", "action_plan": "양손 요크 고정 출발 드릴 + L START-UP(<=200ms) 복원 (-1.55s 잠재)"}, {"category": "취약점", "item": "2순위: 젖은 L S3 횡G(-0.03G) 미달로 2000ms 부분 부스트 강등", "metric_evidence": "Wet L S3 0.97G (1.00G 기준 대비 -0.03G 미달) -> 2000ms 부스트가 2번 터널 전 조기 종료", "root_cause_and_impact": "S7(+0.565s) 및 S8(+0.799s) 합계 +1.364s 손실, 3000-3600ms 부스트만 유지했어도 종합 4-8위권", "action_plan": "S3 L-C5 우측 연석 0.5m 이내 밀착으로 1.03G+ 확보 (-1.30s 잠재)"}, {"category": "취약점", "item": "3순위: 결승 실전 요크 조향 작업량 및 최대 락 스윙 급증", "metric_evidence": "Wet L 조향 작업량 93.24 (애월 46.99의 1.98배), 최대 스윙 30.26 (12-05 대비 3.6배)", "root_cause_and_impact": "젖은 노면 반사 및 초기 위치 이탈 보정을 위한 큰 조향 수정이 직진 가속과 횡그립을 동시 저하", "action_plan": "12-05 오전 PB 수준의 간결한 한 번의 조향 입력(work <= 65) 훈련 (-0.35s 잠재)"}, {"category": "취약점", "item": "4순위: 마른 R S5(R-C8) WARM-UP 미션(-0.09G) 아슬아슬한 미달", "metric_evidence": "Dry R S5 1.31G (기준 1.40G 대비 -0.09G 미달), 속도(41.04km/h)는 여유 통과", "root_cause_and_impact": "WARM-UP 3600ms 추가 600ms 부스트 획득 시 R트랙 71초대 후반(Top 3) 즉시 진입", "action_plan": "R-C8 에이펙스 전방 횡하중 1.42G 이상 유도 (-0.30s 잠재)"}]};
+
+    function fmtLap(ms) {
+      const s = ms / 1000.0;
+      const m = Math.floor(s / 60);
+      const rem = (s - m * 60).toFixed(3).padStart(6, "0");
+      return m + "'" + rem + '"';
+    }
+
+    // Tabs
+    const tabBtns = document.querySelectorAll("nav.tabs button");
+    const panels = document.querySelectorAll("section.panel");
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        panels.forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Counterfactual table
+    const cfBody = document.querySelector("#cf-table tbody");
+    DATA.counterfactuals.forEach((c, idx) => {
+      const tr = document.createElement("tr");
+      if (idx === 0) tr.className = "highlight";
+      if (idx >= 3) tr.className = "good";
+      const dTxt = c.delta_ms === 0 ? "기준" : ((c.delta_ms / 1000.0).toFixed(3) + "s");
+      tr.innerHTML =
+        "<td>" + c.name + "</td>" +
+        "<td>" + fmtLap(c.total_ms) + "</td>" +
+        "<td>" + dTxt + "</td>" +
+        "<td><strong>" + c.rank + "위 / 49명</strong></td>";
+      cfBody.appendChild(tr);
+    });
+
+    // Sector table
+    const sBody = document.querySelector("#sec-table tbody");
+    DATA.sector_comparisons.forEach(r => {
+      const tr = document.createElement("tr");
+      if (r.run_order === 2 && (r.sector === 1 || r.sector >= 7)) tr.className = "highlight";
+      if (r.delta_vs_aewol_s !== null && r.delta_vs_aewol_s <= 0) tr.className = "good";
+      const aewTxt = r.aewol_s !== null ? r.aewol_s.toFixed(3) + "s" : "-";
+      const gapTxt = r.delta_vs_aewol_s !== null ? ((r.delta_vs_aewol_s >= 0 ? "+" : "") + r.delta_vs_aewol_s.toFixed(3) + "s") : "-";
+      const medTxt = (r.delta_vs_median_s >= 0 ? "+" : "") + r.delta_vs_median_s.toFixed(3) + "s";
+      tr.innerHTML =
+        "<td>" + r.run_order + "차 " + r.track + "</td>" +
+        "<td>S" + r.sector + "</td>" +
+        "<td>" + r.tuan_s.toFixed(3) + "s</td>" +
+        "<td>#" + r.tuan_rank + " / " + r.n_valid + "</td>" +
+        "<td>" + aewTxt + "</td>" +
+        "<td>" + gapTxt + "</td>" +
+        "<td>" + medTxt + "</td>" +
+        "<td>" + r.tuan_vtop.toFixed(2) + " km/h</td>" +
+        "<td>" + r.tuan_g.toFixed(2) + "G</td>";
+      sBody.appendChild(tr);
+    });
+
+    // Strengths & weaknesses
+    const swGrid = document.getElementById("sw-grid");
+    DATA.strengths_weaknesses.forEach(item => {
+      const isStr = item.category === "강점";
+      const div = document.createElement("div");
+      div.className = "sw-item " + (isStr ? "str" : "wk");
+      div.innerHTML =
+        '<span class="pill ' + (isStr ? "str" : "wk") + '">' + (isStr ? "유지할 강점" : "보완할 취약점") + "</span>" +
+        "<h3>" + item.item + "</h3>" +
+        '<div class="meta"><strong>정량 근거:</strong> ' + item.metric_evidence + "</div>" +
+        '<div class="meta"><strong>원인 및 영향:</strong> ' + item.root_cause_and_impact + "</div>" +
+        '<div class="act">액션 플랜: ' + item.action_plan + "</div>";
+      swGrid.appendChild(div);
+    });
+
+    // Lightbox
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    document.querySelectorAll(".chart-box[data-zoom]").forEach(box => {
+      box.addEventListener("click", () => {
+        lbImg.src = box.dataset.zoom;
+        lb.classList.add("open");
+      });
+    });
+    lb.addEventListener("click", () => lb.classList.remove("open"));
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") lb.classList.remove("open");
+    });
+  </script>
+</body>
+</html>

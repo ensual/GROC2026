@@ -24,6 +24,7 @@ Open the [GROC2026 analysis home page](https://github.hshin.kr/GROC2026/) to bro
 - [Satellite Track-Line Atlas](https://github.hshin.kr/GROC2026/2026-12-05_2154/GROC2026_Satellite_Track_Line_Atlas.html)
 - [Mission Acquisition and Track-Order Dashboard](https://github.hshin.kr/GROC2026/2026-12-08_0007/GROC2026_Mission_and_Order_Analysis_Dashboard.html)
 - [Aewol Racer Victory Debrief Dashboard](https://github.hshin.kr/GROC2026/2026-12-08_1201/GROC2026_Aewol_Victory_Debrief_Dashboard.html)
+- [Tuanpapa Final Debrief Dashboard](https://github.hshin.kr/GROC2026/2026-12-09_1830/GROC2026_Tuanpapa_Final_Debrief_Dashboard.html)
 
 GitHub Pages may take a few minutes to publish after an update.
 
@@ -39,6 +40,7 @@ GitHub Pages may take a few minutes to publish after an update.
 | [`2026-12-05_2154/`](2026-12-05_2154/) | Reverse-engineered track walls and record lines, wall-clearance pocket cards, satellite atlas, maps, and CSV datasets. |
 | [`2026-12-08_0007/`](2026-12-08_0007/) | Post-final Dry vs Wet mission acquisition analysis, track-order fairness report, light-theme dashboard, charts, and CSV datasets. |
 | [`2026-12-08_1201/`](2026-12-08_1201/) | Post-final championship video forensics for Aewol Racer (1st, 2'23"017), victory attribution vs 48 finalists, strengths/vulnerabilities debrief, light-theme dashboard, charts, keyframes, comparison clips, and CSV datasets. |
+| [`2026-12-09_1830/`](2026-12-09_1830/) | Post-final championship video forensics for Tuanpapa (22nd, 2'26"993; Dry R lifetime PB 1'12"135 vs Wet L S1/S3 double hit), counterfactual Top-4 recovery modeling, light-theme dashboard, charts, S1 sequence frames, comparison clips, and CSV datasets. |
 
 ## Start Here
 
@@ -50,6 +52,7 @@ GitHub Pages may take a few minutes to publish after an update.
 - [Reverse-Engineered Track-Wall and Record-Line Report](2026-12-05_2154/GROC2026_Reverse_Engineered_Track_Wall_and_Record_Line_Report.md)
 - [Mission Acquisition and Track-Order Fairness Report](2026-12-08_0007/GROC2026_Mission_Acquisition_and_Track_Order_Report.md)
 - [Aewol Racer Victory Debrief Report](2026-12-08_1201/GROC2026_Aewol_Racer_Victory_Debrief_Report.md)
+- [Tuanpapa Final Debrief Report](2026-12-09_1830/GROC2026_Tuanpapa_Final_Debrief_Report.md)
 
 Each archive folder also contains a self-contained HTML dashboard or atlas where available. Open the HTML files in a browser to explore interactive charts and track maps.
 
