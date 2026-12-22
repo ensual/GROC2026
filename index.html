@@ -65,6 +65,12 @@
 
     .ceremony { margin: 0 0 36px; }
 
+    .ceremony-images {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
     .ceremony img {
       display: block;
       width: 100%;
@@ -73,6 +79,8 @@
       object-position: center top;
       border: 1px solid var(--line);
     }
+
+    .ceremony img:last-child { object-position: center bottom; }
 
     .ceremony figcaption {
       margin-top: 8px;
@@ -333,8 +341,11 @@
 
     <main>
       <figure class="ceremony">
-        <img src="assets/groc_2026_05.jpg?v=20261207" alt="관객들이 지켜보는 가운데 입상자들이 트로피와 상패를 들고 무대에 선 GROC 2026 Championship Final 시상식">
-        <figcaption>2026년 12월 6일 GROC 2026 Championship Final 시상식</figcaption>
+        <div class="ceremony-images">
+          <img src="assets/groc_2026_05.jpg?v=20261207" alt="관객들이 지켜보는 가운데 입상자들이 트로피와 상패를 들고 무대에 선 GROC 2026 Championship Final 시상식">
+          <img src="assets/groc_2026_08.jpg" alt="노을이 비치는 트랙에서 카트 옆에 서 있는 선수">
+        </div>
+        <figcaption>2026년 12월 6일 GROC 2026 Championship Final</figcaption>
       </figure>
 
       <section class="intro" aria-labelledby="page-title">
