@@ -181,6 +181,10 @@
       border-left: 1px solid var(--line);
     }
 
+    .reports-prep {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    }
+
     .report {
       min-height: 184px;
       display: flex;
@@ -377,7 +381,7 @@
           <h2 id="dashboards-heading">결선 준비 과정 분석</h2>
           <p>12월 6일 결선 전날까지 수집한 연습 주행과 영상으로 작성했습니다.</p>
         </div>
-        <div class="reports">
+        <div class="reports reports-prep">
           <a class="report" href="2026-12-05_0058/GROC2026_Dashboard.html">
             <div class="report-meta">
               <span class="report-kind-wrap"><span class="phase-badge phase-prep">결선 준비</span><span class="report-kind">RACE DAY / STRATEGY</span></span>
